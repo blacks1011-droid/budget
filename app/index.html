@@ -2198,5 +2198,68 @@
     render();
 })();
 </script>
+<style>
+.sel-wrap{position:relative;display:block}
+.sel-wrap select{width:100%}
+.sel-hit{position:absolute;inset:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sel-wrap.off .sel-hit{display:none}
+#ps-bd{position:fixed;inset:0;background:rgba(15,23,42,.38);z-index:9998;opacity:0;transition:opacity .22s;pointer-events:none}
+#ps-bd.on{opacity:1;pointer-events:auto}
+#ps{position:fixed;left:8px;right:8px;bottom:8px;max-height:70vh;display:flex;flex-direction:column;background:#fff;border-radius:18px;z-index:9999;transform:translateY(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
+#ps.on{transform:none}
+#ps .ps-t{font-size:12px;font-weight:700;color:#94a3b8;padding:14px 18px 8px}
+#ps .ps-list{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#ps .ps-o{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 18px;font-size:15px;color:#0f172a;background:none;border:0;border-top:1px solid #f1f5f9;text-align:left;font-family:inherit}
+#ps .ps-o:active{background:#f1f5f9}
+#ps .ps-o.sel{color:#002252;font-weight:700}
+#ps .ps-o.sel::after{content:'✓';font-weight:800}
+</style>
+<script>
+/* 모바일: 결제수단·카테고리 선택을 바텀시트로. 항목을 누르면 바로 선택되고 닫힘 (iOS '완료' 버튼 불필요) */
+(function(){
+    if (!window.matchMedia('(pointer:coarse)').matches) return;
+    const ids = ['tx-payment','tx-main-cat','tx-sub-cat'];
+    const bd = document.createElement('div'); bd.id = 'ps-bd';
+    const sh = document.createElement('div'); sh.id = 'ps';
+    sh.innerHTML = '<div class="ps-t"></div><div class="ps-list"></div>';
+    document.body.append(bd, sh);
+    const title = sh.querySelector('.ps-t'), list = sh.querySelector('.ps-list');
+    let cur = null;
+    function close(){ sh.classList.remove('on'); bd.classList.remove('on'); cur = null; }
+    function open(sel){
+        cur = sel;
+        const lab = document.querySelector('label[for="'+sel.id+'"]');
+        title.textContent = lab ? lab.textContent.replace(/\s*\([A-Z]열\)\s*$/,'') : '선택';
+        list.innerHTML = '';
+        [...sel.options].filter(o => o.value && !o.disabled).forEach(o => {
+            const b = document.createElement('button');
+            b.type = 'button'; b.className = 'ps-o' + (o.value === sel.value ? ' sel' : '');
+            b.textContent = o.text; b.dataset.v = o.value;
+            list.appendChild(b);
+        });
+        if (!list.children.length) return;
+        list.scrollTop = 0;
+        bd.classList.add('on'); sh.classList.add('on');
+        const s = list.querySelector('.sel'); if (s) s.scrollIntoView({block:'center'});
+    }
+    list.addEventListener('click', e => {
+        const b = e.target.closest('.ps-o'); if (!b || !cur) return;
+        const sel = cur;
+        close();
+        if (sel.value !== b.dataset.v){ sel.value = b.dataset.v; sel.dispatchEvent(new Event('change', {bubbles:true})); }
+    });
+    bd.addEventListener('click', close);
+    ids.forEach(id => {
+        const sel = document.getElementById(id); if (!sel) return;
+        const wrap = document.createElement('span'); wrap.className = 'sel-wrap';
+        sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(sel);
+        const hit = document.createElement('div'); hit.className = 'sel-hit';
+        wrap.appendChild(hit);
+        const sync = () => wrap.classList.toggle('off', sel.disabled);
+        sync(); new MutationObserver(sync).observe(sel, {attributes:true, attributeFilter:['disabled']});
+        hit.addEventListener('click', () => { if (!sel.disabled) open(sel); });
+    });
+})();
+</script>
 </body>
 </html>
