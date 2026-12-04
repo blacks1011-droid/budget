@@ -1,0 +1,295 @@
+<!doctype html><html><head><meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>가계부 설치 가이드</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+  :root {
+    --bg: #f5f6f1;
+    --surface: #ffffff;
+    --surface-2: #edf0e8;
+    --line: #dde1d6;
+    --ink: #1a201b;
+    --ink-2: #4d564a;
+    --ink-3: #838c7c;
+    --accent: #1c7a4c;
+    --accent-soft: #e3f1e7;
+    --negative: #b3261e;
+    --warn-bg: #fdf5e6;
+    --warn-line: #ecd6a0;
+    --warn-ink: #7a5200;
+    --code-bg: #edf0e8;
+    --code-ink: #33412f;
+    --shadow: 0 1px 2px rgba(20, 24, 18, 0.04), 0 8px 24px rgba(20, 24, 18, 0.06);
+    --font: "Pretendard Variable", Pretendard, "Inter", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #10130f; --surface: #181c16; --surface-2: #202519; --line: #2c3226;
+      --ink: #edf0e7; --ink-2: #b0b9a6; --ink-3: #7c8672;
+      --accent: #5cc98c; --accent-soft: #17281d; --negative: #ee8579;
+      --warn-bg: #2a2110; --warn-line: #5a4418; --warn-ink: #f1c46b;
+      --code-bg: #202519; --code-ink: #cdd6c6;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #10130f; --surface: #181c16; --surface-2: #202519; --line: #2c3226;
+    --ink: #edf0e7; --ink-2: #b0b9a6; --ink-3: #7c8672;
+    --accent: #5cc98c; --accent-soft: #17281d; --negative: #ee8579;
+    --warn-bg: #2a2110; --warn-line: #5a4418; --warn-ink: #f1c46b;
+    --code-bg: #202519; --code-ink: #cdd6c6;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font); font-size: 16px; line-height: 1.75; letter-spacing: -0.01em;
+    word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+  p { text-wrap: pretty; margin: 0; }
+
+  .page { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
+
+  .label { display: inline-block; font-size: 13.5px; font-weight: 700; color: var(--accent); padding-bottom: 6px; border-bottom: 2px solid var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 800; margin: 16px 0 10px; letter-spacing: -0.03em; }
+  .lede { color: var(--ink-2); font-size: 15.5px; max-width: 60ch; margin: 0 0 22px; }
+
+  .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 44px; }
+  .meta-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
+
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step { display: grid; grid-template-columns: 40px 1fr; gap: 20px; padding: 28px 0; border-top: 1px solid var(--line); }
+  .step:first-child { border-top: none; padding-top: 0; }
+  .step-num { font-family: var(--mono); font-weight: 600; font-size: 14px; color: var(--accent); background: var(--accent-soft); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-num.alt { color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--line); }
+  .step-body h2 { font-size: 18px; font-weight: 700; margin: 4px 0 8px; }
+  .step-body p { margin: 0 0 14px; color: var(--ink-2); font-size: 14.5px; max-width: 58ch; }
+  .step-body p:last-child { margin-bottom: 0; }
+  .step-body p b { color: var(--ink); }
+  .step-body ol { margin: 0 0 14px; padding-left: 20px; color: var(--ink-2); font-size: 14.5px; }
+  .step-body ol li { margin-bottom: 6px; }
+
+  .menupath { font-family: var(--mono); font-size: 12.5px; font-weight: 500; color: var(--code-ink); background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
+
+  .callout { display: flex; gap: 10px; align-items: flex-start; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; line-height: 1.65; margin: 14px 0; border: 1px solid; }
+  .callout.tip { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+  .callout.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
+  .callout .mark { flex-shrink: 0; }
+
+  .shot { border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 4px; box-shadow: var(--shadow); overflow: hidden; margin: 14px 0 6px; background: var(--surface); }
+  .shot-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 11.5px; color: var(--ink-3); font-weight: 500; background: var(--surface-2); }
+  .shot-bar .tag { font-size: 10.5px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 3px; padding: 0 4px; flex-shrink: 0; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot.narrow { max-width: 400px; }
+  .shot.wide { max-width: 100%; }
+  .shot.strip { max-width: 100%; overflow-x: auto; }
+  .shot.strip .shot-bar + div { padding: 6px; }
+  .shot.strip img { width: auto; height: 40px; }
+
+  details.faq { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px 16px; margin-bottom: 10px; }
+  details.faq summary { cursor: pointer; font-weight: 700; font-size: 14.5px; padding: 14px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after { content: '+'; font-family: var(--mono); font-weight: 500; color: var(--ink-3); font-size: 16px; flex-shrink: 0; }
+  details.faq[open] summary::after { content: '−'; }
+  details.faq p { margin: 0 0 16px; color: var(--ink-2); font-size: 13.5px; line-height: 1.7; }
+
+  .section-title { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); margin: 56px 0 16px; padding-bottom: 6px; border-bottom: 2px solid var(--accent); display: inline-block; }
+
+  .done-banner { background: #14261c; color: #eef3ec; border-radius: 20px; padding: 22px 24px; margin-top: 40px; background-image: radial-gradient(60% 90% at 100% 0%, rgba(92, 201, 140, 0.25) 0%, transparent 70%); }
+  .done-banner h3 { margin: 0 0 6px; font-size: 16px; color: #fff; }
+  .done-banner p { margin: 0; font-size: 13.5px; color: #c2d1c6; line-height: 1.7; }
+
+  @media (max-width: 520px) {
+    .step { grid-template-columns: 32px 1fr; gap: 14px; }
+    .step-num { width: 32px; height: 32px; font-size: 12px; border-radius: 8px; }
+  }
+</style>
+
+<div class="page">
+
+  <span class="label">스탠다드 패키지 · 설치 가이드</span>
+  <h1>가계부, 내 구글 계정에 설치하기</h1>
+  <p class="lede">
+    시트를 복사하고 딱 한 번 "웹앱으로 배포"하면 끝입니다. 코드는 한 줄도 안 고치셔도 되고,
+    필요한 건 구글 계정 하나뿐입니다.
+  </p>
+  <p class="lede" style="font-size:14px">베이직(구글시트만) 패키지를 구매하셨다면 이 가이드 대신 <a href="../basic/" style="color:var(--accent);font-weight:700">베이직 시작 가이드</a>를 보세요. 웹앱 배포 단계가 없어요.</p>
+
+  <div class="meta-row">
+    <span class="meta-chip">⏱ 약 5분</span>
+    <span class="meta-chip">🔁 최초 1회만 하면 됨</span>
+    <span class="meta-chip">🔒 코드 수정 없음</span>
+  </div>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h2>내 구글 계정으로 시트 복사하기</h2>
+        <p>
+          전달받은 구글 시트 링크를 열면 "문서를 복사하시겠습니까?" 화면이 바로 떠요. <span class="menupath">사본 만들기</span>를 누르세요. (링크를 열었는데 시트가 그냥 보인다면 <span class="menupath">파일 → 사본 만들기</span>를 누르면 됩니다.)
+          내 드라이브에 나만의 가계부 사본이 생기고, 이 사본 안의 데이터와 설정은 전부 나만 볼 수 있습니다.
+        </p>
+        <figure class="shot narrow"><div class="shot-bar"><span class="tag">1</span>파일 메뉴</div><img src="step-01-file-copy-menu.png" alt="구글 시트 파일 메뉴에서 사본 만들기 선택"></figure>
+        <p>이어서 뜨는 확인 창에서 <span class="menupath">사본 만들기</span>를 한 번 더 누르면 복사가 시작됩니다. 첨부된 Apps Script 코드도 함께 복사된다는 안내가 뜨는데, 정상입니다.</p>
+        <figure class="shot narrow"><div class="shot-bar"><span class="tag">1</span>복사 확인</div><img src="step-02-copy-confirm.png" alt="문서 복사 확인 창, Apps Script 파일이 함께 복사된다는 안내"></figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h2>Apps Script 편집기 열기</h2>
+        <p>
+          복사된 내 시트에서 <span class="menupath">확장 프로그램 → Apps Script</span>를 클릭합니다.
+          가계부를 움직이는 코드가 담긴 편집기 화면이 새 탭으로 열립니다. 코드는 이미 다 작성되어 있으니 읽거나 고칠 필요는 없습니다.
+        </p>
+        <figure class="shot wide"><div class="shot-bar"><span class="tag">2</span>확장 프로그램 메뉴</div><img src="step-03-open-appsscript.png" alt="확장 프로그램 메뉴에서 Apps Script 선택"></figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h2>웹앱으로 배포하기</h2>
+        <p>편집기 오른쪽 위 <span class="menupath">배포 → 새 배포</span>를 누르세요.</p>
+        <figure class="shot narrow"><div class="shot-bar"><span class="tag">3</span>배포 메뉴</div><img src="step-04-deploy-menu.png" alt="Apps Script 편집기 배포 버튼 드롭다운, 새 배포 항목"></figure>
+        <p>유형에서 <span class="menupath">웹 앱</span>을 선택한 뒤, 아래 두 항목을 화면과 정확히 맞춰주세요.</p>
+        <figure class="shot wide"><div class="shot-bar"><span class="tag">3</span>배포 설정</div><img src="step-05-deploy-config.png" alt="새 배포 설정 화면, 실행 사용자와 액세스 권한 항목"></figure>
+        <div class="callout warn"><span class="mark">⚠</span><span><b>액세스 권한은 반드시 "모든 사용자"</b>로 선택하세요. 이걸 "나만" 등으로 두면, 가계부 앱이 시트에 데이터를 저장하지 못합니다.</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h2>권한 승인하기</h2>
+        <p><span class="menupath">배포</span>를 누르면 "액세스 승인" 화면이 뜹니다. 이 코드가 내 시트를 읽고 쓸 수 있게 허락하는 절차입니다.</p>
+        <figure class="shot wide"><div class="shot-bar"><span class="tag">4</span>승인 시작</div><img src="step-06-authorize-button.png" alt="액세스 승인 버튼 화면"></figure>
+        <p>
+          계정을 선택하면 <b>"Google에서 이 앱을 확인하지 않았습니다"</b>라는 경고 화면이 뜹니다. 이 앱을 아직 구글 쪽에서
+          정식 심사(인증)하지 않았다는 뜻일 뿐, 잘못되거나 위험한 게 아닙니다 — 개인이 만든 Apps Script 도구는 원래 다 이 화면을 거칩니다.
+        </p>
+        <figure class="shot wide"><div class="shot-bar"><span class="tag">4</span>미확인 앱 경고</div><img src="step-07-unverified-basic.png" alt="Google에서 확인하지 않은 앱 경고 화면"></figure>
+        <p>당황하지 말고 아래 순서로 진행하세요.</p>
+        <ol>
+          <li>화면 왼쪽 아래 <span class="menupath">Advanced(고급)</span> 클릭</li>
+          <li>펼쳐지는 <span class="menupath">Go to 가계부_master (unsafe)</span> 클릭</li>
+        </ol>
+        <figure class="shot wide"><div class="shot-bar"><span class="tag">4</span>고급 → 이동</div><img src="step-08-unverified-advanced.png" alt="고급을 눌러 펼쳐진 화면, 프로젝트로 이동 링크"></figure>
+        <p>이어지는 권한 목록 화면에서 요청 권한(시트 접근)을 확인하고 <span class="menupath">Continue(계속)</span>를 누르면 끝입니다.</p>
+        <figure class="shot narrow"><div class="shot-bar"><span class="tag">4</span>권한 동의</div><img src="step-09-consent-scopes.png" alt="최종 권한 동의 화면, 요청 권한 목록과 Continue 버튼"></figure>
+        <div class="callout tip"><span class="mark">✅</span><span>이 뒤로는 클라우드 콘솔 같은 개발자용 화면이 더 나오지 않습니다. 지금까지의 클릭이 전부입니다.</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h2>웹 앱 URL 복사해두기</h2>
+        <p>
+          배포가 끝나면 <b>배포 ID</b>와 <b>웹 앱 URL</b> 두 가지가 뜹니다. 두 번째로 나오는 <b>웹 앱 URL</b> 아래의
+          <span class="menupath">복사</span> 버튼을 눌러 어딘가에 잠깐 붙여두세요.
+        </p>
+        <figure class="shot wide"><div class="shot-bar"><span class="tag">5</span>배포 완료</div><img src="step-10-deploy-done.png" alt="배포 완료 화면, 배포 ID와 웹 앱 URL"></figure>
+        <div class="callout warn"><span class="mark">⚠</span><span>위쪽 <b>배포 ID</b>가 아니라, 그 아래 <b>웹 앱 URL</b> 쪽 복사 버튼을 눌러야 합니다. 배포 ID를 잘못 복사해서
+        다음 단계에 붙여넣으면 앱이 동작하지 않으니 꼭 확인해주세요.</span></div>
+        <div class="callout warn"><span class="mark">🔑</span><span><b>웹 앱 URL은 가계부의 열쇠예요.</b> 이 주소를 아는 사람은 내 가계부를 읽고 쓸 수 있으니, 함께 쓸 배우자 말고는 공유하지 마세요.</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h2>스프레드시트 URL 찾기</h2>
+        <p>
+          내 시트를 열어둔 상태에서 브라우저 주소창을 클릭하세요. 주소 중 <span class="menupath">?</span>가 나오기
+          <b>바로 앞의 <span class="menupath">/edit</span>까지만</b> 선택해서 복사하세요. <span class="menupath">?</span> 뒤에
+          붙는 부분은 필요 없는 부가 정보라 빼고 복사하면 됩니다.
+        </p>
+        <figure class="shot strip"><div class="shot-bar"><span class="tag">6</span>주소창</div><div><img src="bonus-sheet-url-bar.png" alt="브라우저 주소창에 표시된 스프레드시트 URL"></div></figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-body">
+        <h2>가계부 앱에 붙여넣고 시작하기</h2>
+        <p>
+          가계부 웹앱(<a href="../../app/" target="_blank" rel="noopener">blacks1011-droid.github.io/budget/app</a>)을 열면 처음 한 번 "최초 설정" 화면이 뜹니다.
+          5단계에서 복사한 <b>웹 앱 URL</b>과, 6단계에서 복사한 <b>스프레드시트 URL</b>을 각각의 칸에 붙여넣고 저장하면 끝입니다.
+        </p>
+        <figure class="shot wide"><div class="shot-bar"><span class="tag">7</span>최초 설정</div><img src="step-11-app-setup-modal.png" alt="가계부 앱 최초 설정 모달, URL 두 개 입력 화면"></figure>
+        <p>저장하면 바로 실제 내 시트와 연결된 가계부 화면이 뜹니다.</p>
+        <figure class="shot wide"><div class="shot-bar"><span class="tag">7</span>설치 완료</div><img src="step-12-app-final.png" alt="설치가 끝난 가계부 앱 메인 화면"></figure>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="done-banner">
+    <h3>여기까지 하셨다면 설치 완료입니다</h3>
+    <p>이제 이 웹앱 주소를 즐겨찾기 해두고 바로 사용하시면 됩니다. 이 브라우저에 설정이 저장되므로, 다음부터는 다시 입력하지 않아도 됩니다.</p>
+  </div>
+
+  <div class="section-title">더 알아두면 좋은 것</div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num alt">A</div>
+      <div class="step-body">
+        <h2>배우자(공동 작업자)와 함께 쓰기</h2>
+        <p>시트 오른쪽 위 <span class="menupath">공유</span> 버튼을 누르세요.</p>
+        <figure class="shot strip"><div class="shot-bar"><span class="tag">A</span>공유 버튼</div><div><img src="bonus-share-button.png" alt="시트 오른쪽 위 공유 버튼"></div></figure>
+        <p>같이 쓸 사람의 이메일을 입력하고, 권한을 <b>편집자</b>로 선택한 뒤 전송하세요.</p>
+        <figure class="shot narrow"><div class="shot-bar"><span class="tag">A</span>공유 대화상자</div><img src="bonus-share-dialog.png" alt="공유 대화상자, 이메일 입력과 편집자 권한 선택"></figure>
+        <p>공유받은 사람도 5~6단계에서 쓴 두 주소(웹 앱 URL, 스프레드시트 URL)를 그대로 전달받아 각자 기기에서 최초 설정을 한 번 하면, 이후로는 같은 시트를 실시간으로 함께 사용할 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">자주 묻는 질문</div>
+
+  <details class="faq">
+    <summary>"Google에서 확인하지 않은 앱"이라는 경고가 왜 뜨나요?</summary>
+    <p>
+      이 시트를 복사하면 나만의 완전히 독립된 Apps Script 코드가 함께 생기는데, 이렇게 개인이 소유한
+      스크립트는 구글의 정식 앱 심사(Verification)를 받지 않은 상태라 항상 이 화면을 거치게 되어있습니다.
+      개발자가 잘못 만들었거나 보안에 문제가 있다는 뜻이 아니라, "아직 구글이 공식 심사하지 않은
+      개인 도구"라는 표준 안내일 뿐입니다. 4단계 안내대로 진행하시면 됩니다.
+    </p>
+  </details>
+
+  <details class="faq">
+    <summary>배포했는데 화면이 하얗게 나오거나 아무것도 안 떠요</summary>
+    <p>
+      배포 직후에는 구글 쪽에서 반영되는 데 몇 초 걸릴 수 있습니다. 잠시 후 웹 앱 URL을 다시 열어보시고,
+      그래도 안 되면 URL을 다시 복사해서 정확히 붙여넣었는지(끝이 <span class="menupath">/exec</span>로 끝나는지) 확인해주세요.
+    </p>
+  </details>
+
+  <details class="faq">
+    <summary>URL을 다시 확인하고 싶어요</summary>
+    <p>
+      Apps Script 편집기에서 <span class="menupath">배포 → 배포 관리</span>를 열면, 지금까지 만든 배포와
+      각각의 웹 앱 URL을 다시 확인할 수 있습니다.
+    </p>
+  </details>
+
+  <details class="faq">
+    <summary>나중에 코드가 업데이트되면 어떻게 반영하나요?</summary>
+    <p>
+      새 코드를 편집기에 붙여넣은 뒤 저장하는 것만으로는 이미 배포된 주소에 반영되지 않습니다.
+      <span class="menupath">배포 → 배포 관리</span> → 연필(수정) 아이콘 → 버전을 <b>"새 버전"</b>으로 선택 →
+      <span class="menupath">배포</span>까지 눌러야 실제로 반영됩니다. 주소(URL)는 그대로 유지되니 앱 설정을 다시 입력할 필요는 없습니다.
+    </p>
+  </details>
+
+</div>
+
+</body></html>

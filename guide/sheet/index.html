@@ -1,0 +1,509 @@
+<!doctype html><html><head><meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>가계부 사용 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+  :root {
+    --bg: #f5f6f1;
+    --surface: #ffffff;
+    --surface-2: #edf0e8;
+    --line: #dde1d6;
+    --ink: #1a201b;
+    --ink-2: #4d564a;
+    --ink-3: #838c7c;
+    --accent: #1c7a4c;
+    --accent-soft: #e3f1e7;
+    --negative: #b3261e;
+    --warn-bg: #fdf5e6;
+    --warn-line: #ecd6a0;
+    --warn-ink: #7a5200;
+    --header-bg: rgba(245, 246, 241, 0.86);
+    --shadow: 0 1px 2px rgba(20, 24, 18, 0.04), 0 8px 24px rgba(20, 24, 18, 0.06);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --font: "Pretendard Variable", Pretendard, "Inter", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #10130f;
+      --surface: #181c16;
+      --surface-2: #202519;
+      --line: #2c3226;
+      --ink: #edf0e7;
+      --ink-2: #b0b9a6;
+      --ink-3: #7c8672;
+      --accent: #5cc98c;
+      --accent-soft: #17281d;
+      --negative: #ee8579;
+      --warn-bg: #2a2110;
+      --warn-line: #5a4418;
+      --warn-ink: #f1c46b;
+      --header-bg: rgba(16, 19, 15, 0.82);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #10130f;
+    --surface: #181c16;
+    --surface-2: #202519;
+    --line: #2c3226;
+    --ink: #edf0e7;
+    --ink-2: #b0b9a6;
+    --ink-3: #7c8672;
+    --accent: #5cc98c;
+    --accent-soft: #17281d;
+    --negative: #ee8579;
+    --warn-bg: #2a2110;
+    --warn-line: #5a4418;
+    --warn-ink: #f1c46b;
+    --header-bg: rgba(16, 19, 15, 0.82);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 72px); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.75;
+    letter-spacing: -0.01em;
+    word-break: keep-all;          /* 한글을 단어(어절) 단위로 줄바꿈 */
+    overflow-wrap: break-word;     /* 아주 긴 영문·숫자만 예외적으로 끊기 */
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "tnum";
+  }
+  h1, h2, h3, h4 { text-wrap: balance; margin: 0; }
+  p { text-wrap: pretty; margin: 0; }
+  a { color: inherit; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding-inline: 20px; }
+
+  /* ---------- header ---------- */
+  .top {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+    background: var(--header-bg);
+    backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; gap: 20px; height: 60px; }
+  .brand { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; white-space: nowrap; text-decoration: none; }
+  .brand span { color: var(--accent); }
+  .nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    white-space: nowrap; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--ink-2);
+    padding: 7px 12px; border-radius: 999px;
+  }
+  .nav a:hover { background: var(--surface-2); color: var(--ink); }
+  .nav a:focus-visible, .card-link:focus-visible, .shot a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 640px) { .top .wrap { gap: 12px; } .brand { display: none; } .nav { margin-left: 0; } }
+
+  /* ---------- hero ---------- */
+  .hero {
+    padding-block: 72px 56px;
+    background:
+      radial-gradient(60% 50% at 85% 0%, var(--accent-soft) 0%, transparent 70%),
+      radial-gradient(40% 40% at 0% 20%, var(--accent-soft) 0%, transparent 70%);
+  }
+  .hero .wrap { display: flex; flex-direction: column; gap: 22px; }
+  .kicker { font-size: 14px; font-weight: 700; color: var(--accent); letter-spacing: -0.01em; }
+  .hero h1 { font-size: clamp(34px, 6vw, 58px); font-weight: 800; line-height: 1.25; letter-spacing: -0.035em; }
+  .hero .lead { font-size: clamp(16px, 2.2vw, 19px); color: var(--ink-2); max-width: 36em; line-height: 1.7; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 14px; font-weight: 600; color: var(--ink-2); background: var(--surface);
+    border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px;
+  }
+  .hero .shot { margin-top: 18px; }
+  @media (max-width: 520px) { .hero { padding-block: 44px 36px; } .br-pc { display: none; } }
+
+  /* ---------- overview ---------- */
+  .overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding-block: 8px 24px; }
+  @media (max-width: 900px) { .overview { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 460px) { .overview { grid-template-columns: 1fr; } }
+  .card-link {
+    display: flex; flex-direction: column; gap: 6px; text-decoration: none;
+    background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--line);
+    border-radius: 4px; padding: 18px 20px;
+    transition: border-left-color .15s ease;
+  }
+  .card-link:hover { border-left-color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .card-link { transition: none; } }
+  .card-link .sheet { font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+  .card-link strong { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; }
+  .card-link span.more { font-size: 13.5px; color: var(--accent); font-weight: 600; margin-top: auto; padding-top: 6px; }
+
+  /* ---------- sections ---------- */
+  .section { padding-block: 72px; display: flex; flex-direction: column; gap: 28px; border-top: 1px solid var(--line); }
+  @media (max-width: 520px) { .section { padding-block: 52px; gap: 22px; } }
+  .section-head { display: flex; flex-direction: column; gap: 14px; max-width: 44em; }
+  .label {
+    align-self: flex-start; font-size: 13.5px; font-weight: 700; color: var(--accent);
+    padding-bottom: 6px; border-bottom: 2px solid var(--accent); letter-spacing: -0.01em;
+  }
+  .section h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; }
+  .section .lead { font-size: 17px; color: var(--ink-2); }
+  .section .lead b, .point p b, .step p b { color: var(--ink); font-weight: 700; }
+
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 820px) { .points { grid-template-columns: 1fr; } }
+  .point {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+    padding: 22px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .point h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; }
+  .point p { font-size: 15px; color: var(--ink-2); line-height: 1.7; }
+  .num { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .num-bad { color: var(--negative); }
+
+  .sub { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; align-items: center; }
+  .sub.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .sub.flip > .sub-text { order: 2; }
+  @media (max-width: 820px) { .sub, .sub.flip { grid-template-columns: 1fr; } .sub.flip > .sub-text { order: 0; } }
+  .sub-text { display: flex; flex-direction: column; gap: 12px; }
+  .sub-text h3 { font-size: clamp(20px, 2.6vw, 24px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.4; }
+  .sub-text p { font-size: 16px; color: var(--ink-2); }
+  .sub-text p b { color: var(--ink); }
+
+  .note {
+    display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.65;
+    background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .note b { font-weight: 700; }
+
+  /* ---------- screenshots ---------- */
+  .shot {
+    margin: 0; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent);
+    border-radius: 4px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .shot-bar {
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line);
+    font-size: 13px; color: var(--ink-2); font-weight: 500; background: var(--surface-2);
+  }
+  .dots { display: none; }
+  .shot-bar .cap { flex: 1; min-width: 0; font-family: var(--font); }
+  .shot-bar .cap::before { content: "표"; font-size: 11px; font-weight: 700; color: var(--accent); margin-right: 6px; border: 1px solid var(--accent); border-radius: 3px; padding: 0 4px; }
+  .shot-bar .zoom { font-size: 13px; color: var(--accent); font-weight: 600; white-space: nowrap; text-decoration: none; }
+  .shot > a { display: block; line-height: 0; }
+  .shot img { width: 100%; height: auto; display: block; background: #fff; }
+  .shot.compact { max-width: 620px; }
+  @media (max-width: 520px) { .shot { border-radius: 4px; } }
+
+  /* ---------- setup steps ---------- */
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 20px; position: relative; padding-bottom: 44px; }
+  .step:last-child { padding-bottom: 0; }
+  .step::before { content: ""; position: absolute; left: 19px; top: 44px; bottom: 4px; width: 2px; background: var(--line); }
+  .step:last-child::before { display: none; }
+  .step-num {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; font-family: "Inter", var(--font);
+  }
+  .step-body { display: flex; flex-direction: column; gap: 14px; padding-top: 5px; }
+  .step-body h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.4; }
+  .step-body h3 small { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink-3); letter-spacing: -0.01em; margin-bottom: 2px; }
+  .step p { font-size: 16px; color: var(--ink-2); max-width: 44em; }
+  .code { font-family: "Inter", var(--font); font-weight: 600; background: var(--surface-2); padding: 1px 6px; border-radius: 6px; font-size: 0.92em; white-space: nowrap; }
+  @media (max-width: 520px) { .step { grid-template-columns: 32px minmax(0, 1fr); gap: 14px; } .step-num { width: 32px; height: 32px; font-size: 14px; } .step::before { left: 15px; top: 36px; } }
+
+  .aside-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+    padding: 22px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .aside-card h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+  .aside-card p { font-size: 15px; color: var(--ink-2); }
+
+  /* ---------- closing ---------- */
+  .closing {
+    margin-block: 16px 72px; background: #14261c; color: #eef3ec; border-radius: 20px;
+    padding: clamp(28px, 5vw, 56px); display: flex; flex-direction: column; gap: 24px;
+    background-image: radial-gradient(50% 80% at 100% 0%, rgba(92, 201, 140, 0.22) 0%, transparent 70%);
+  }
+  .closing h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; color: #fff; }
+  .closing .lead { color: #c2d1c6; font-size: 17px; max-width: 40em; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 700px) { .duo { grid-template-columns: 1fr; } }
+  .duo > div { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 4px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+  .duo .tag { font-size: 13px; font-weight: 700; color: #8fe0ac; }
+  .duo h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+  .duo p { font-size: 15px; color: #c2d1c6; }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">가계부 <span>사용 가이드</span></a>
+    <nav class="nav" aria-label="섹션 바로가기">
+      <a href="#month">월간 요약</a>
+      <a href="#year">연간 누적</a>
+      <a href="#pivot">상세 피벗</a>
+      <a href="#tax">연말정산</a>
+      <a href="#setup">처음 설정</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="kicker">구글 시트 가계부 · 사용 가이드</div>
+    <h1>계획대로 쓰고 있는지,<br class="br-pc"> 숫자로 바로 보여요</h1>
+    <p class="lead">
+      얼마 썼는지 적는 데서 끝나지 않아요. 계획과 실제가 어디서 얼마나 벌어졌는지 보여주고,
+      지금 페이스라면 연말에 얼마가 남을지도 미리 알려줘요.
+    </p>
+    <div class="chips">
+      <span class="chip">📊 워터폴 차트로 계획 대비 확인</span>
+      <span class="chip">🔮 연말 예상 순익 자동 계산</span>
+      <span class="chip">🧾 연말정산 공제 계산기</span>
+      <span class="chip">📱 입력은 폰, 분석은 PC</span>
+    </div>
+    <figure class="shot">
+      <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cap">Summary(월) · 2026년 12월 · 샘플 데이터</span><a class="zoom" href="shots/s1.png" target="_blank" rel="noopener">크게 보기</a></div>
+      <a href="shots/s1.png" target="_blank" rel="noopener"><img src="shots/s1.png" alt="Summary(월) 시트: 2026년 12월 저축률 카드, 순익·고정비·변동비 워터폴 차트 3개와 계획 대비 표" width="2544" height="1261"></a>
+    </figure>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="overview">
+    <a class="card-link" href="#month"><span class="sheet">Summary(월)</span><strong>이번 달 계획 대비 결과</strong><span class="more">보기 →</span></a>
+    <a class="card-link" href="#year"><span class="sheet">Summary(연누적)</span><strong>올해 누적과 연말 예상 순익</strong><span class="more">보기 →</span></a>
+    <a class="card-link" href="#pivot"><span class="sheet">현황(상세)</span><strong>조건별로 골라 보는 피벗 표</strong><span class="more">보기 →</span></a>
+    <a class="card-link" href="#tax"><span class="sheet">현황(연말정산_참고용)</span><strong>카드 소득공제 미리 계산</strong><span class="more">보기 →</span></a>
+  </div>
+
+  <!-- 월간 요약 -->
+  <section class="section" id="month">
+    <div class="section-head">
+      <span class="label">Summary(월)</span>
+      <h2>이번 달, 계획대로 가고 있나요?</h2>
+      <p class="lead">
+        연도와 월 두 칸만 바꾸면 그 달 전체가 다시 계산돼요. 워터폴 차트가 계획에서 시작해 수입, 고정비, 변동비를 거쳐
+        실제 결과까지 이어지기 때문에, <b>어디서 계획과 어긋났는지</b> 그래프만 봐도 알 수 있어요.
+      </p>
+    </div>
+    <div class="points">
+      <div class="point"><h3>저축률을 한눈에</h3><p>목표 저축률과 이번 달 실제 저축률을 나란히 보여줘요. 예시에서는 목표 <span class="num">26%</span>, 12월 실적 <span class="num">7%</span>예요.</p></div>
+      <div class="point"><h3>어디서 넘쳤는지 바로</h3><p>고정비와 변동비를 항목별로 나눠 보여줘요. 예시의 12월은 문화여가(<span class="num num-bad">+168만 원</span>)와 경조사기타(<span class="num num-bad">+183만 원</span>)가 크게 넘쳤어요.</p></div>
+      <div class="point"><h3>달 바꾸기는 두 칸만</h3><p>D5(연도), D6(월) 셀만 바꾸면 원하는 달로 바로 넘어가요.</p></div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-text">
+        <h3>카테고리별 상세비교</h3>
+        <p>
+          성격과 대분류를 고르면 중분류별 계획 대비 실적과 주차별 사용액이 나와요.
+          중분류까지 고르면 <b>실제 거래 내역</b>이 날짜, 결제수단, 사용처, 금액까지 한 줄씩 펼쳐져요.
+        </p>
+        <p>"이번 달 왜 이렇게 많이 썼지?" 싶을 때 몇 번만 클릭하면 답이 나와요.</p>
+      </div>
+      <figure class="shot">
+        <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cap">성격 · 대분류 고르기</span><a class="zoom" href="shots/s2.png" target="_blank" rel="noopener">크게 보기</a></div>
+        <a href="shots/s2.png" target="_blank" rel="noopener"><img src="shots/s2.png" alt="카테고리(대) 드롭다운에서 식비를 고르는 화면" width="949" height="646" loading="lazy"></a>
+      </figure>
+    </div>
+    <figure class="shot">
+      <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cap">중분류별 요약 · 주차별 사용액 · 외식 거래 내역</span><a class="zoom" href="shots/s3.png" target="_blank" rel="noopener">크게 보기</a></div>
+      <a href="shots/s3.png" target="_blank" rel="noopener"><img src="shots/s3.png" alt="식비의 중분류별 계획 대비 표, 주차별 사용내역, 외식 상세 거래 3건" width="2550" height="487" loading="lazy"></a>
+    </figure>
+  </section>
+
+  <!-- 연간 누적 -->
+  <section class="section" id="year">
+    <div class="section-head">
+      <span class="label">Summary(연누적)</span>
+      <h2>올해 흐름과 연말에 남을 돈까지</h2>
+      <p class="lead">
+        구성은 월간 요약과 같고, 범위가 1월부터 고른 달까지의 누적으로 바뀌어요.
+        여기에만 있는 지표도 하나 있어요. <b>지금 페이스대로 12월까지 가면 순익이 얼마가 될지</b> 미리 계산해 줘요.
+      </p>
+    </div>
+    <figure class="shot">
+      <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cap">연말 예상 순익 30,160,000원 · 올해 저축률 31%</span><a class="zoom" href="shots/s4.png" target="_blank" rel="noopener">크게 보기</a></div>
+      <a href="shots/s4.png" target="_blank" rel="noopener"><img src="shots/s4.png" alt="Summary(연누적): 올해 저축률 31%, 연말 예상 순익 30,160,000원, 누적 워터폴 차트" width="2532" height="1201" loading="lazy"></a>
+    </figure>
+    <div class="points">
+      <div class="point"><h3>연말 예상 순익</h3><p>지난달까지는 실제 금액, 남은 달은 예산에 적어 둔 계획 금액을 더해서 계산해요. 월평균에 12를 곱하는 방식보다 훨씬 정확해요.</p></div>
+      <div class="point"><h3>월별 추이</h3><p>수입·지출과 순익을 월별 막대그래프로 보여줘요. 예시의 8월처럼 적자가 난 달이 바로 눈에 띄어요.</p></div>
+      <div class="point"><h3>TOP 10 순위표</h3><p>많이 쓴 항목, 계획보다 더 쓴 항목, 계획보다 아낀 항목을 각각 10위까지 자동으로 정렬해요.</p></div>
+    </div>
+    <figure class="shot">
+      <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cap">월별 수입·지출과 순익 추이 (단위: 천 원)</span><a class="zoom" href="shots/s5.png" target="_blank" rel="noopener">크게 보기</a></div>
+      <a href="shots/s5.png" target="_blank" rel="noopener"><img src="shots/s5.png" alt="월별 수입 및 지출 추이, 계획 대비 순익 추이 막대그래프" width="2556" height="736" loading="lazy"></a>
+    </figure>
+
+    <div class="sub-text" style="max-width: 44em;">
+      <h3>돈이 새는 곳을 순위로 알려줘요</h3>
+      <p>
+        고정비와 변동비 요약에는 TOP 10 표가 세 개씩 있어요. 가계부를 한 줄씩 훑어보지 않아도 어디서 돈이 새는지 순위표가 알려줘요.
+        카테고리를 고르면 그 항목의 월별 계획과 실제 지출도 그래프로 볼 수 있어요.
+      </p>
+    </div>
+    <figure class="shot">
+      <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cap">변동비 요약 · 지출 / 계획보다 더 쓴 / 계획보다 아낀 TOP 10</span><a class="zoom" href="shots/s6.png" target="_blank" rel="noopener">크게 보기</a></div>
+      <a href="shots/s6.png" target="_blank" rel="noopener"><img src="shots/s6.png" alt="변동비 요약: 지출 TOP 10, 계획대비 지출 TOP 10, 계획대비 절약 TOP 10 표" width="2533" height="556" loading="lazy"></a>
+    </figure>
+    <figure class="shot">
+      <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cap">항목별 월간 계획과 실제 지출 · 식비 › 배달음식</span><a class="zoom" href="shots/s7.png" target="_blank" rel="noopener">크게 보기</a></div>
+      <a href="shots/s7.png" target="_blank" rel="noopener"><img src="shots/s7.png" alt="식비 배달음식의 월별 계획 대비 지출 막대그래프" width="2532" height="714" loading="lazy"></a>
+    </figure>
+  </section>
+
+  <!-- 피벗 -->
+  <section class="section" id="pivot">
+    <div class="section-head">
+      <span class="label">현황(상세)</span>
+      <h2>원하는 조건으로 골라 보는 피벗 표</h2>
+      <p class="lead">
+        위쪽 필터로 연도, 비용 성격, 카테고리, 결제수단을 골라 원하는 만큼 좁혀 볼 수 있어요.
+        행에는 카테고리, 열에는 월이 놓여서 1년 치 지출이 한 표에 정리돼요.
+      </p>
+    </div>
+    <figure class="shot">
+      <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cap">월별 상세 내역 · 결제수단 1개만 고른 상태</span><a class="zoom" href="shots/s8-2.png" target="_blank" rel="noopener">크게 보기</a></div>
+      <a href="shots/s8-2.png" target="_blank" rel="noopener"><img src="shots/s8-2.png" alt="월별 상세 내역 피벗 표와 위쪽 필터 5개" width="2415" height="922" loading="lazy"></a>
+    </figure>
+    <div class="points">
+      <div class="point"><h3>결제수단으로 거르기</h3><p>예를 들어 현금영수증만 골라서 국세청에 신고되는 소비만 따로 볼 수 있어요.</p></div>
+      <div class="point"><h3>더블클릭으로 상세 보기</h3><p>표 안의 숫자를 더블클릭하면 그 금액을 이루는 거래 내역이 새 시트로 열려요.</p></div>
+      <div class="point"><h3>지워도 괜찮아요</h3><p>확인한 뒤 새로 생긴 시트를 지워도 원본 데이터는 그대로예요.</p></div>
+    </div>
+    <div class="sub flip">
+      <div class="sub-text">
+        <h3>결제수단 필터</h3>
+        <p>필터에서 보고 싶은 결제수단만 체크하면 표가 바로 바뀌어요. 여러 개를 함께 골라도 돼요.</p>
+        <div class="note"><span aria-hidden="true">🖥</span><span>더블클릭으로 상세 내역을 여는 기능은 <b>PC에서만</b> 돼요.</span></div>
+      </div>
+      <figure class="shot">
+        <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cap">현금영수증(남편)만 선택</span><a class="zoom" href="shots/s8-1.png" target="_blank" rel="noopener">크게 보기</a></div>
+        <a href="shots/s8-1.png" target="_blank" rel="noopener"><img src="shots/s8-1.png" alt="결제수단 필터에서 현금영수증(남편)만 체크한 화면" width="2418" height="1077" loading="lazy"></a>
+      </figure>
+    </div>
+    <figure class="shot">
+      <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cap">더블클릭하면 열리는 상세 내역 시트 · 7월 온라인쇼핑 5건</span><a class="zoom" href="shots/s9.png" target="_blank" rel="noopener">크게 보기</a></div>
+      <a href="shots/s9.png" target="_blank" rel="noopener"><img src="shots/s9.png" alt="피벗 숫자를 더블클릭해서 열린 7월 온라인쇼핑 거래 5건" width="2211" height="267" loading="lazy"></a>
+    </figure>
+  </section>
+
+  <!-- 연말정산 -->
+  <section class="section" id="tax">
+    <div class="section-head">
+      <span class="label">현황(연말정산_참고용)</span>
+      <h2>연말정산, 미리 계산해 보세요</h2>
+      <p class="lead">
+        헷갈리는 신용카드 소득공제를 ③내역에 쌓인 데이터로 미리 계산해 봐요.
+        남편과 와이프의 결제수단을 따로 모아서 <b>각자의 예상 공제액</b>을 나란히 보여줘요.
+      </p>
+    </div>
+    <div class="points">
+      <div class="point"><h3>알아서 분류</h3><p>①기본정보에 적은 결제수단과 명의로 신용카드, 직불카드, 현금영수증을 자동으로 나눠요.</p></div>
+      <div class="point"><h3>입력은 두 칸만</h3><p>노란 칸 두 곳, 전년도 총 사용액과 올해 예상 총급여만 적으면 돼요.</p></div>
+      <div class="point"><h3>공제율 높은 항목도 따로</h3><p>전통시장, 대중교통, 문화체육처럼 공제율이 더 높은 항목은 따로 모아서 계산해요.</p></div>
+    </div>
+    <figure class="shot">
+      <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cap">사용 내역 자동 정리 · 노란 칸만 직접 입력</span><a class="zoom" href="shots/s10-1.png" target="_blank" rel="noopener">크게 보기</a></div>
+      <a href="shots/s10-1.png" target="_blank" rel="noopener"><img src="shots/s10-1.png" alt="남편과 와이프의 결제수단별 사용금액 표와 총급여 입력 칸" width="2121" height="1084" loading="lazy"></a>
+    </figure>
+    <figure class="shot">
+      <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cap">예상 공제액 · 남편 3,108,550원 / 와이프 3,765,450원</span><a class="zoom" href="shots/s10-2.png" target="_blank" rel="noopener">크게 보기</a></div>
+      <a href="shots/s10-2.png" target="_blank" rel="noopener"><img src="shots/s10-2.png" alt="항목 정리와 공제액 표: 남편 예상 공제액 3,108,550원, 와이프 3,765,450원" width="2130" height="804" loading="lazy"></a>
+    </figure>
+    <div class="note"><span aria-hidden="true">⚠️</span><span>참고용 계산기예요. 실제 연말정산은 <b>국세청 자료</b>를 기준으로 해요.</span></div>
+  </section>
+
+  <!-- 처음 설정 -->
+  <section class="section" id="setup">
+    <div class="section-head">
+      <span class="label">처음 설정</span>
+      <h2>처음 한 번만 채워 두세요</h2>
+      <p class="lead">위의 화면은 모두 아래 세 시트에 적은 내용으로 계산돼요. 순서대로 한 번만 채워 두면 돼요.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3><small>①기본정보</small>결제수단 등록하기</h3>
+          <p>
+            쓰는 카드와 계좌를 모두 적고, 종류(신용카드·직불카드·현금영수증)와 명의(남편·와이프)를 골라요.
+            여기 적은 결제수단이 모바일 웹앱 목록에도 그대로 나와요.
+            1% 캐시백처럼 늘 할인되는 카드는 할인혜택에 숫자를 적으면 최종 금액이 자동으로 계산돼요.
+          </p>
+          <figure class="shot compact">
+            <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cap">①기본정보 예시</span><a class="zoom" href="shots/s11.png" target="_blank" rel="noopener">크게 보기</a></div>
+            <a href="shots/s11.png" target="_blank" rel="noopener"><img src="shots/s11.png" alt="①기본정보 시트: 항목, 결제수단, 할인혜택, 대상 네 열" width="787" height="445" loading="lazy"></a>
+          </figure>
+          <div class="note"><span aria-hidden="true">💡</span><span>현금영수증을 받지 않은 현금·계좌이체는 <b>"현금/계좌(X)"</b>처럼 종류와 명의를 X로 적어 주세요. 연말정산 계산에서 자동으로 빠져요.</span></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3><small>②예산</small>카테고리와 월별 계획 세우기</h3>
+          <p>
+            대분류와 중분류를 원하는 대로 만들고 성격(수입·고정비·변동비)을 고른 뒤, 달마다 계획 금액을 적어요.
+            이 표가 모든 "계획" 숫자의 출처예요. 최대 500줄까지 늘릴 수 있어요.
+          </p>
+          <figure class="shot">
+            <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cap">②예산 예시 · 성격은 드롭다운으로 선택</span><a class="zoom" href="shots/s12.png" target="_blank" rel="noopener">크게 보기</a></div>
+            <a href="shots/s12.png" target="_blank" rel="noopener"><img src="shots/s12.png" alt="②예산 시트: 카테고리 행과 2026년 1~12월 계획 금액 열" width="2775" height="996" loading="lazy"></a>
+          </figure>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3><small>③내역</small>거래가 쌓이는 곳</h3>
+          <p>
+            모바일 웹앱으로 입력한 거래가 여기에 자동으로 쌓이고, 연도·월·주차·요일·명의·결제 종류·사용 구분도 알아서 채워져요.
+          </p>
+          <p>
+            시트에 직접 입력할 때는 <b>A열(ID)에 다른 줄과 겹치지 않는 값</b>을 꼭 적어 주세요(예: <span class="code">TX_13234254</span>).
+            비워 두면 앱에서 수정하거나 삭제할 때 엉뚱한 줄이 바뀔 수 있어요.
+          </p>
+          <figure class="shot">
+            <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cap">③내역 예시 · A~R열</span><a class="zoom" href="shots/s13.png" target="_blank" rel="noopener">크게 보기</a></div>
+            <a href="shots/s13.png" target="_blank" rel="noopener"><img src="shots/s13.png" alt="③내역 시트: ID부터 사용구분까지 18개 열의 거래 데이터" width="2677" height="1098" loading="lazy"></a>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="aside-card">
+      <h3>계획(월)·현황(월) 시트는 건드리지 않아도 돼요</h3>
+      <p>
+        예산과 내역을 월별 표로 정리해 두는 계산용 시트예요. 요약 화면과 차트가 모두 이 표를 바탕으로 그려져요.
+        다른 해를 보고 싶으면 C2 셀의 연도만 바꾸면 돼요.
+      </p>
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2>입력은 폰으로, 분석은 PC로</h2>
+    <p class="lead">이 가이드의 화면은 모두 구글 시트 안에서 동작해요. 모바일 웹앱과 함께 쓰면 역할을 나눌 수 있어요.</p>
+    <div class="duo">
+      <div>
+        <span class="tag">모바일 웹앱</span>
+        <h3>3초면 입력 끝</h3>
+        <p>지출·수입, 결제수단, 카테고리만 고르면 끝이에요. 여러 사람이 각자 폰이나 PC로 입력해도 같은 시트에 쌓이고, 다른 사람이 입력한 내역도 30초 안에 내 화면에 보여요.</p>
+      </div>
+      <div>
+        <span class="tag">구글 시트</span>
+        <h3>큰 화면에서 꼼꼼하게</h3>
+        <p>워터폴 차트, TOP 10, 피벗, 연말정산 계산기처럼 자세히 봐야 하는 건 시트에서 해요.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+</body></html>

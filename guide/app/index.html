@@ -1,0 +1,297 @@
+<!doctype html><html><head><meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>웹앱 사용 가이드</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+  :root {
+    --bg: #f5f6f1;
+    --surface: #ffffff;
+    --surface-2: #edf0e8;
+    --line: #dde1d6;
+    --ink: #1a201b;
+    --ink-2: #4d564a;
+    --ink-3: #838c7c;
+    --accent: #1c7a4c;
+    --accent-soft: #e3f1e7;
+    --negative: #b3261e;
+    --warn: #b98a20;
+    --header-bg: rgba(245, 246, 241, 0.86);
+    --shadow: 0 1px 2px rgba(20, 24, 18, 0.04), 0 8px 24px rgba(20, 24, 18, 0.06);
+    --font: "Pretendard Variable", Pretendard, "Inter", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #10130f; --surface: #181c16; --surface-2: #202519; --line: #2c3226;
+      --ink: #edf0e7; --ink-2: #b0b9a6; --ink-3: #7c8672;
+      --accent: #5cc98c; --accent-soft: #17281d; --negative: #ee8579; --warn: #e4b658;
+      --header-bg: rgba(16, 19, 15, 0.82);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #10130f; --surface: #181c16; --surface-2: #202519; --line: #2c3226;
+    --ink: #edf0e7; --ink-2: #b0b9a6; --ink-3: #7c8672;
+    --accent: #5cc98c; --accent-soft: #17281d; --negative: #ee8579; --warn: #e4b658;
+    --header-bg: rgba(16, 19, 15, 0.82);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font); font-size: 16px; line-height: 1.75; letter-spacing: -0.01em;
+    word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased;
+    font-feature-settings: "tnum";
+  }
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+  p { text-wrap: pretty; margin: 0; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-inline: 20px; }
+
+  .top {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+    background: var(--header-bg); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; gap: 20px; height: 60px; }
+  .brand { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; white-space: nowrap; text-decoration: none; color: var(--ink); }
+  .brand span { color: var(--accent); }
+  .nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { white-space: nowrap; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--ink-2); padding: 7px 12px; border-radius: 999px; }
+  .nav a:hover { background: var(--surface-2); color: var(--ink); }
+  .nav a:focus-visible, .shot a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 640px) { .top .wrap { gap: 12px; } .brand { display: none; } .nav { margin-left: 0; } }
+
+  .hero { padding-block: 64px 48px; background: radial-gradient(60% 50% at 85% 0%, var(--accent-soft) 0%, transparent 70%); }
+  .kicker { font-size: 14px; font-weight: 700; color: var(--accent); }
+  .hero h1 { font-size: clamp(30px, 5.5vw, 48px); font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; margin-top: 14px; }
+  .hero .lead { font-size: clamp(16px, 2.2vw, 18px); color: var(--ink-2); max-width: 40em; margin-top: 16px; line-height: 1.7; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .chip { font-size: 14px; font-weight: 600; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px; }
+
+  .section { padding-block: 56px; display: flex; flex-direction: column; gap: 24px; border-top: 1px solid var(--line); }
+  .section:first-of-type { border-top: none; }
+  .label { align-self: flex-start; font-size: 13.5px; font-weight: 700; color: var(--accent); padding-bottom: 6px; border-bottom: 2px solid var(--accent); }
+  .label.new { color: var(--warn); border-color: var(--warn); }
+  .section h2 { font-size: clamp(22px, 3.6vw, 30px); font-weight: 800; letter-spacing: -0.03em; }
+  .section .lead { font-size: 16px; color: var(--ink-2); max-width: 60ch; }
+  .section .lead b { color: var(--ink); }
+
+  .feature-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .feature-list li { display: flex; gap: 10px; font-size: 14.5px; color: var(--ink-2); align-items: flex-start; max-width: 68ch; }
+  .feature-list .dot { flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 9px; }
+  .feature-list b { color: var(--ink); }
+
+  .device-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .device-row.pc-hero { grid-template-columns: 3fr 2fr; }
+  @media (max-width: 800px) { .device-row, .device-row.pc-hero { grid-template-columns: 1fr; } }
+
+  .shot { margin: 0; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 4px; overflow: hidden; box-shadow: var(--shadow); }
+  .shot-bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); font-weight: 500; background: var(--surface-2); }
+  .shot-bar .device { font-size: 11px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 3px; padding: 0 5px; flex-shrink: 0; }
+  .shot-bar .cap { flex: 1; min-width: 0; }
+  .shot-bar .zoom { font-size: 13px; color: var(--accent); font-weight: 600; white-space: nowrap; text-decoration: none; }
+  .shot > a { display: block; line-height: 0; }
+  .shot img { width: 100%; height: auto; display: block; background: #fff; }
+  .shot.mobile-frame { max-width: 300px; margin-inline: auto; }
+  .shot.mobile-tall img { max-height: 620px; object-fit: cover; object-position: top; }
+
+  .callout { display: flex; gap: 10px; align-items: flex-start; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; line-height: 1.65; border: 1px solid; }
+  .callout.note { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+  .callout.warn { background: color-mix(in srgb, var(--negative) 12%, var(--surface)); border-color: var(--negative); color: var(--ink); }
+  .callout .mark { flex-shrink: 0; }
+
+  .swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+  .swatch { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); padding: 7px 12px 7px 8px; border-radius: 999px; }
+  .swatch i { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .swatch b { color: var(--ink); }
+
+  .setting-row { display: grid; grid-template-columns: 30px 1fr; gap: 14px 20px; align-items: start; }
+  .setting-row .num { font-family: "Inter", var(--font); font-weight: 700; font-size: 13px; color: var(--accent); border: 1px solid var(--accent); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .setting-row .body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .setting-row p { margin: 0; color: var(--ink-2); font-size: 14.5px; max-width: 66ch; }
+  .setting-row p b { color: var(--ink); }
+  @media (max-width: 600px) { .setting-row { grid-template-columns: 1fr; } }
+
+  .closing { background: #14261c; color: #eef3ec; border-radius: 20px; padding: clamp(28px, 5vw, 48px); margin-block: 8px 56px; display: flex; flex-direction: column; gap: 18px; background-image: radial-gradient(50% 80% at 100% 0%, rgba(92, 201, 140, 0.22) 0%, transparent 70%); }
+  .closing h2 { font-size: clamp(22px, 3.6vw, 30px); font-weight: 800; letter-spacing: -0.03em; color: #fff; }
+  .closing p { color: #c2d1c6; font-size: 15.5px; max-width: 60ch; }
+  .closing p b { color: #fff; }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">가계부 <span>웹앱 가이드</span></a>
+    <nav class="nav" aria-label="섹션 바로가기">
+      <a href="#input">입력</a>
+      <a href="#strip">예산 진행률</a>
+      <a href="#log">내역</a>
+      <a href="#compare">비교 대시보드</a>
+      <a href="#budget">예산 대시보드</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="kicker">실시간 공용 가계부 · 웹앱 사용 가이드</span>
+    <h1>영수증 보면서, 폰으로 3초 입력</h1>
+    <p class="lead">
+      구글시트가 <b>깊이 있는 분석용</b>이라면, 이 웹앱은 <b>매일 쓰는 입력용</b>입니다.
+      PC든 폰이든 같은 화면이 그대로 반응형으로 늘어나거나 줄어들고, 누가 입력했든 30초 안에 서로의 화면에 반영됩니다.
+    </p>
+    <div class="chips">
+      <span class="chip">📱 PC/모바일 반응형 한 화면</span>
+      <span class="chip">☁️ 구글시트와 실시간 동기화</span>
+      <span class="chip">💳 예산 진행률 상시 표시</span>
+      <span class="chip">📊 대시보드 2종 내장</span>
+      <span class="chip">✏️ 수정·삭제도 앱에서</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <div class="section" id="input">
+    <div>
+      <span class="label">내역 입력</span>
+      <h2 style="margin-top:14px;">항목 몇 개만 고르면 저장 끝</h2>
+      <p class="lead" style="margin-top:10px;">
+        지출/수입, 결제수단, 카테고리(대→중)만 순서대로 고르면 성격(고정비/변동비/수입)은 자동으로 채워집니다.
+        결제수단 목록은 구글시트 <b>①기본정보</b>에 등록해둔 카드·계좌가 그대로 뜨고, 할인율이 있으면 옵션에 함께 표시됩니다.
+      </p>
+    </div>
+    <div class="device-row pc-hero">
+      <figure class="shot">
+        <div class="shot-bar"><span class="device">PC</span><span class="cap">내역 입력 화면 · 최근 적재 내역</span><a class="zoom" href="shots/pc_input.jpg" target="_blank" rel="noopener">크게 보기</a></div>
+        <a href="shots/pc_input.jpg" target="_blank" rel="noopener"><img src="shots/pc_input.jpg" alt="PC 화면: 내역 입력 폼과 최근 적재 내역 표" loading="lazy"></a>
+      </figure>
+      <figure class="shot mobile-frame mobile-tall">
+        <div class="shot-bar"><span class="device">모바일</span><span class="cap">같은 화면, 폰 너비</span><a class="zoom" href="shots/mo_input.jpg" target="_blank" rel="noopener">크게 보기</a></div>
+        <a href="shots/mo_input.jpg" target="_blank" rel="noopener"><img src="shots/mo_input.jpg" alt="모바일 화면: 내역 입력 폼, 세로로 쌓인 레이아웃" loading="lazy"></a>
+      </figure>
+    </div>
+    <ul class="feature-list">
+      <li><span class="dot"></span><span>구분(지출/수입)을 바꾸면 대분류 목록이 그에 맞게 자동으로 다시 채워집니다.</span></li>
+      <li><span class="dot"></span><span>저장 버튼을 누르면 화면에 바로 반영되고, 뒤에서 조용히 구글시트로 전송됩니다 — 결과를 기다릴 필요가 없습니다.</span></li>
+      <li><span class="dot"></span><span>인터넷이 잠깐 불안정해도 자동으로 한 번 더 시도하고, 그래도 실패하면 입력 전 상태로 되돌려서 화면과 실제 데이터가 어긋나지 않게 합니다.</span></li>
+    </ul>
+  </div>
+
+  <div class="section" id="strip">
+    <div>
+      <span class="label new">신규 · 예산 진행률 상시 표시</span>
+      <h2 style="margin-top:14px;">화면 맨 위에서, 항상 보이는 예산 현황</h2>
+      <p class="lead" style="margin-top:10px;">
+        입력 화면을 여는 순간 헤더 바로 아래에 <b>이번 달 변동비 예산을 얼마나 썼는지</b>가 항상 떠 있어요.
+        따로 탭을 열어 확인할 필요 없이, 입력하다가 문득 한 번 보게 되는 방식이라 부담 없이 "지금 상태"를 알 수 있습니다.
+      </p>
+    </div>
+    <figure class="shot">
+      <div class="shot-bar"><span class="device">PC</span><span class="cap">헤더 바로 아래 상시 표시되는 예산 막대</span><a class="zoom" href="shots/pc_budget_strip.jpg" target="_blank" rel="noopener">크게 보기</a></div>
+      <a href="shots/pc_budget_strip.jpg" target="_blank" rel="noopener"><img src="shots/pc_budget_strip.jpg" alt="PC 화면: 헤더 아래 노란색 예산 진행률 막대, 이번 달 변동비 예산 81% 사용 · 384만원 / 473만원" loading="lazy"></a>
+    </figure>
+    <figure class="shot mobile-frame">
+      <div class="shot-bar"><span class="device">모바일</span><span class="cap">같은 막대, 폰 너비</span><a class="zoom" href="shots/mo_budget_strip.jpg" target="_blank" rel="noopener">크게 보기</a></div>
+      <a href="shots/mo_budget_strip.jpg" target="_blank" rel="noopener"><img src="shots/mo_budget_strip.jpg" alt="모바일 화면: 헤더 아래 노란색 예산 진행률 막대" loading="lazy"></a>
+    </figure>
+    <div class="swatches">
+      <span class="swatch"><i style="background:#e2e8f0;"></i>예산 미설정</span>
+      <span class="swatch"><i style="background:#22c55e;"></i>80% 미만 — 여유</span>
+      <span class="swatch"><i style="background:#eab308;"></i>80~100% — 주의</span>
+      <span class="swatch"><i style="background:#dc2626;"></i>100% 이상 — 초과</span>
+    </div>
+    <ul class="feature-list">
+      <li><span class="dot"></span><span>②예산 시트에 세운 이번 달 <b>변동비 계획 총액</b>과 실제 사용액을 비교해서 색과 퍼센트로 보여줍니다.</span></li>
+      <li><span class="dot"></span><span>막대를 누르면 대시보드(예산) 탭으로 바로 이동해서, 어느 카테고리가 초과했는지 자세히 볼 수 있습니다.</span></li>
+      <li><span class="dot"></span><span>팝업이나 알림처럼 튀어나오지 않아요. 신경 안 쓰면 배경처럼 지나가고, 신경 쓰이면 눈에 들어오는 방식입니다.</span></li>
+    </ul>
+  </div>
+
+  <div class="section" id="log">
+    <div>
+      <span class="label">최근 적재 내역</span>
+      <h2 style="margin-top:14px;">수정·삭제도 앱에서 바로</h2>
+      <p class="lead" style="margin-top:10px;">
+        입력 화면 아래에 최근 50건이 표로 뜹니다. <b>수정</b>을 누르면 그 행의 값이 폼에 그대로 채워지고,
+        <b>삭제</b>는 확인 후 구글시트에서 영구히 지워집니다. 모바일에서는 표 대신 카드 형태로 한 건씩 세로로 쌓여서 보기 편합니다.
+      </p>
+    </div>
+    <figure class="shot mobile-frame mobile-tall">
+      <div class="shot-bar"><span class="device">모바일</span><span class="cap">내역 카드 · 수정/삭제 버튼</span><a class="zoom" href="shots/mo_log.jpg" target="_blank" rel="noopener">크게 보기</a></div>
+      <a href="shots/mo_log.jpg" target="_blank" rel="noopener"><img src="shots/mo_log.jpg" alt="모바일 화면: 거래 내역이 카드 형태로 나열됨" loading="lazy"></a>
+    </figure>
+    <div class="callout note"><span class="mark">🔄</span><span>다른 사람이 같은 시점에 입력·수정한 내용은 <b>30초 안에 자동으로</b> 화면에 반영됩니다. 새로고침하지 않아도 됩니다.</span></div>
+  </div>
+
+  <div class="section" id="compare">
+    <div>
+      <span class="label">대시보드(비교)</span>
+      <h2 style="margin-top:14px;">이번 달, 지난달보다 잘 쓰고 있나</h2>
+      <p class="lead" style="margin-top:10px;">
+        기준 기간(이번달/지난달/최근 3개월/올해/전체 또는 직접 지정)과 비교 기간을 고르고 <b>조회</b>를 누르면
+        지출·수입·순액 카드와 카테고리별 막대그래프가 바로 뜹니다. 그래프의 카테고리를 고르면 중분류별 증감까지 내려가서 볼 수 있습니다.
+      </p>
+    </div>
+    <div class="device-row">
+      <figure class="shot">
+        <div class="shot-bar"><span class="device">PC</span><span class="cap">기준·비교 기간 + 카테고리별 비교 차트</span><a class="zoom" href="shots/pc_compare.jpg" target="_blank" rel="noopener">크게 보기</a></div>
+        <a href="shots/pc_compare.jpg" target="_blank" rel="noopener"><img src="shots/pc_compare.jpg" alt="PC 화면: 대시보드 비교 탭, 지출/수입/순액 카드와 카테고리별 막대그래프" loading="lazy"></a>
+      </figure>
+      <figure class="shot mobile-frame">
+        <div class="shot-bar"><span class="device">모바일</span><span class="cap">같은 화면, 카드가 세로로</span><a class="zoom" href="shots/mo_compare1.jpg" target="_blank" rel="noopener">크게 보기</a></div>
+        <a href="shots/mo_compare1.jpg" target="_blank" rel="noopener"><img src="shots/mo_compare1.jpg" alt="모바일 화면: 대시보드 비교 탭, 기간 선택 버튼과 지출/수입 카드" loading="lazy"></a>
+      </figure>
+    </div>
+    <ul class="feature-list">
+      <li><span class="dot"></span><span>서버를 왕복하지 않고 <b>이미 받아온 내역을 브라우저에서 직접 집계</b>하기 때문에, 기간을 바꿔 눌러봐도 응답이 빠릅니다.</span></li>
+      <li><span class="dot"></span><span>탭을 처음 열 때는 "이번달" 기준으로 자동 조회되고, 이후에는 조회 버튼을 눌러야 다시 계산합니다.</span></li>
+    </ul>
+  </div>
+
+  <div class="section" id="budget">
+    <div>
+      <span class="label">대시보드(예산)</span>
+      <h2 style="margin-top:14px;">계획한 예산이 얼마나 남았나</h2>
+      <p class="lead" style="margin-top:10px;">
+        구글시트 <b>②예산</b>에 세워둔 계획을 기준으로, 기간별 예산·사용·잔액·사용률을 고정비/변동비로 나눠서 보여줍니다.
+        중분류를 고르면 그 안에서 어느 항목이 예산을 많이 썼는지까지 내려가서 확인할 수 있습니다. "사용률" 칸에는 숫자와 함께
+        미니 진행 막대가 항상 같이 표시됩니다.
+      </p>
+    </div>
+    <figure class="shot">
+      <div class="shot-bar"><span class="device">PC</span><span class="cap">카테고리(대)별 예산·사용·잔액 · 중분류 상세</span><a class="zoom" href="shots/pc_budget.jpg" target="_blank" rel="noopener">크게 보기</a></div>
+      <a href="shots/pc_budget.jpg" target="_blank" rel="noopener"><img src="shots/pc_budget.jpg" alt="PC 화면: 대시보드 예산 탭, 고정비/변동비별 예산 대비 사용 표" loading="lazy"></a>
+    </figure>
+    <figure class="shot mobile-frame">
+      <div class="shot-bar"><span class="device">모바일</span><span class="cap">잔액은 초록, 초과분은 강조 표시</span><a class="zoom" href="shots/mo_budget.jpg" target="_blank" rel="noopener">크게 보기</a></div>
+      <a href="shots/mo_budget.jpg" target="_blank" rel="noopener"><img src="shots/mo_budget.jpg" alt="모바일 화면: 대시보드 예산 탭, 카테고리별 예산 대비 사용 표" loading="lazy"></a>
+    </figure>
+    <div class="callout note"><span class="mark">💡</span><span>이 표의 "예산"은 전부 <b>②예산</b> 시트에 적어둔 월별 계획 금액에서 옵니다. 계획을 안 세운 카테고리는 예산 0원으로 나옵니다.</span></div>
+  </div>
+
+  <div class="section" style="padding-bottom:8px;">
+    <div>
+      <span class="label">처음 한 번만</span>
+      <h2 style="margin-top:14px;">기기마다 URL 두 개만 입력하면 끝</h2>
+    </div>
+    <div class="setting-row">
+      <div class="num">1</div>
+      <div class="body"><p>화면 오른쪽 위 <b>⚙ 설정</b>을 눌러 Apps Script 배포 URL과 구글시트 URL을 붙여넣습니다. 설치 가이드에 있는 두 링크를 그대로 복사하면 됩니다.</p></div>
+    </div>
+    <div class="setting-row">
+      <div class="num">2</div>
+      <div class="body"><p>한 번 입력해두면 이 브라우저(폰이면 그 폰, PC면 그 PC)에 저장돼서, 다음부터는 주소만 열면 바로 씁니다. <b>다른 기기에서는 그 기기에서 한 번씩</b> 같은 값을 입력해야 합니다.</p></div>
+    </div>
+    <div class="callout warn"><span class="mark">⚠</span><span>URL을 아직 입력하지 않았다면 앱을 열자마자 이 설정 화면부터 뜨고, 입력 전에는 저장이 되지 않습니다.</span></div>
+  </div>
+
+  <div class="closing">
+    <h2>구글시트와는 이렇게 나눠 씁니다</h2>
+    <p>이 웹앱은 <b>③내역</b> 시트를 대신 채워주는 창구입니다. 카테고리·결제수단·예산 계획은 전부 구글시트에서 미리 세팅해두고, 매일 쓰는 입력과 간단한 확인은 이 앱에서, 워터폴 차트나 연말정산처럼 깊이 봐야 할 건 구글시트 사용 가이드를 참고하세요.</p>
+  </div>
+
+</div>
+
+</body></html>
