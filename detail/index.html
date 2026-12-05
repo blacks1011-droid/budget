@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>상세페이지 목업</title>
+<style>
+@font-face{font-family:P;src:url(../assets/PretendardVariable.woff2) format("woff2");font-weight:100 900}
+:root{--g:#14834f;--dk:#12342a;--ink:#111613;--ink2:#4a5249;--bg:#f4f6f1;--line:#e2e6df}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:P,sans-serif;background:#dfe3dc;color:var(--ink);letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+.page{width:652px;max-width:100%;margin:0 auto;background:var(--bg)}
+img{display:block;width:100%}
+.blk{padding:44px 36px}
+.blk.w{background:#fff}.blk.dk{background:var(--dk);color:#fff}.blk.g{background:var(--g);color:#fff}
+.eb{font-size:13px;font-weight:800;color:var(--g);letter-spacing:.02em}
+.dk .eb,.g .eb{color:#8fe0b0}
+h2{font-size:28px;line-height:1.3;font-weight:850;letter-spacing:-.035em;margin-top:10px}
+h2 em{font-style:normal;color:var(--g)}.dk h2 em,.g h2 em{color:#8fe0b0}
+p.l{font-size:16px;line-height:1.7;color:var(--ink2);margin-top:14px}
+.dk p.l,.g p.l{color:#cfe5d8}
+p.l b{color:var(--ink)}.dk p.l b,.g p.l b{color:#fff}
+.part{background:var(--dk);color:#fff;padding:30px 36px;display:flex;align-items:baseline;gap:14px}
+.part .n{font-size:13px;font-weight:800;color:#8fe0b0}
+.part .t{font-size:22px;font-weight:850}
+.part .s{font-size:13px;color:#a9c7b7;margin-left:auto;font-weight:700}
+.sep{height:10px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+.pc.on{border:2px solid var(--g);position:relative}
+.pc.on::before{content:'추천';position:absolute;top:-11px;right:16px;background:var(--g);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px}
+.pc .nm{font-size:15px;font-weight:800}.pc .pr{font-size:28px;font-weight:900;margin-top:6px;letter-spacing:-.03em}
+.pc .pr small{font-size:15px;font-weight:700}
+.pc .fit{font-size:13px;color:var(--ink2);margin-top:6px;font-weight:600}
+.pc ul{list-style:none;margin-top:14px;font-size:13.5px;line-height:1.5}
+.pc li{padding:5px 0;border-top:1px solid #f0f2ee}.pc li::before{content:'✓ ';color:var(--g);font-weight:900}
+.steps{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.st{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.st .k{flex:none;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+.st .h{font-size:16px;font-weight:800}.st .d{font-size:13.5px;color:var(--ink2);margin-top:3px;line-height:1.55}
+.faq{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.qa .q{font-size:16px;font-weight:800}.qa .q::before{content:'Q. ';color:var(--g)}
+.qa .a{font-size:14px;color:var(--ink2);margin-top:8px;line-height:1.65}
+.notes{margin-top:18px;font-size:13.5px;color:var(--ink2);line-height:1.8;list-style:none}
+.notes li::before{content:'· ';font-weight:900}
+.end{text-align:center}
+.end h2{font-size:30px}
+.chk{display:flex;justify-content:center;gap:16px;margin-top:20px;font-size:14px;font-weight:700;color:#d8ece1;flex-wrap:wrap}
+.chk span::before{content:'✓ ';color:#8fe0b0;font-weight:900}
+@media (max-width:600px){.blk{padding:36px 20px}.part{padding:24px 20px}.price{grid-template-columns:1fr}}
+</style></head><body><div class="page">
+
+<img src="img/hero.jpg" alt="앱처럼 편하게, 내 데이터는 자유롭게. 부부 공용 구글시트 가계부">
+
+<section class="blk w">
+  <div class="eb">왜 돈이 안 모일까요?</div>
+  <h2>열심히 버는데도<br>통장이 그대로라면</h2>
+  <p class="l">연봉이 오르면 씀씀이도 같이 올라요. 3년 전보다 훨씬 많이 버는데 남는 돈은 비슷하다면, 버는 게 문제가 아니라 <b>예산이 없어서</b>예요.</p>
+</section>
+<img src="img/s1.jpg" alt="수입과 지출은 늘었지만 남은 돈은 그대로인 그래프">
+<img src="img/s2.jpg" alt="남으면 저축 vs 모을 돈 먼저 정하기">
+<section class="blk w">
+  <p class="l" style="margin-top:0">목표를 숫자로 쪼개면 이번 달 쓸 수 있는 돈이 정해져요. 3년에 1억이면 매달 278만 원, 그 나머지가 한 달 예산이에요.</p>
+</section>
+<img src="img/s3.jpg" alt="3년 1억 목표, 매달 278만원, 한 달 예산 482만원">
+<img src="img/s4.jpg" alt="매달 지키기 어려운 이유 4가지">
+<img src="img/s5.jpg" alt="정하고 쓰고 체크하기 3단계">
+
+<div class="sep"></div>
+<img src="img/cmp.jpg" alt="엑셀 가계부, 구글시트 가계부, 가계부 앱과 이 가계부 비교표">
+
+<div class="part"><span class="n">PART 1</span><span class="t">모바일 웹앱</span><span class="s">스탠다드</span></div>
+<img src="img/p1.jpg" alt="폰으로 3초 입력, 배우자 폰에도 바로 반영">
+<img src="img/p2.jpg" alt="시트를 안 열어도 폰에서 바로 분석">
+
+<div class="part"><span class="n">PART 2</span><span class="t">구글시트 자동 분석</span><span class="s">베이직 · 스탠다드</span></div>
+<img src="img/p3.jpg" alt="월간 Summary 워터폴 차트">
+<img src="img/p4.jpg" alt="연말 예상 순익">
+<img src="img/p5.jpg" alt="TOP 10 순위표">
+<img src="img/p6.jpg" alt="필터 피벗">
+<img src="img/p7.jpg" alt="연말정산 미리보기, 스탠다드 전용">
+
+<section class="blk">
+  <div class="eb">패키지 안내</div>
+  <h2>어떤 걸 고르면 될까요?</h2>
+  <div class="price">
+    <div class="pc"><div class="nm">베이직</div><div class="pr">14,900<small>원</small></div><div class="fit">혼자 PC로 꼼꼼히 관리하는 분</div>
+      <ul><li>분석 시트 전체</li><li>12개월 샘플 데이터</li><li>예산 계획표 · 결제수단 관리</li><li>설치 · 사용 가이드</li></ul></div>
+    <div class="pc on"><div class="nm">스탠다드</div><div class="pr">29,000<small>원</small></div><div class="fit">둘이 폰으로 함께 쓰는 분</div>
+      <ul><li>베이직 전부</li><li>모바일 웹앱 · 앱처럼 입력</li><li>부부 실시간 공유</li><li>폰 대시보드 · 예산 사용률</li><li>연말정산 미리보기</li></ul></div>
+  </div>
+</section>
+<img src="img/p8.jpg" alt="베이직과 스탠다드 구성 비교표">
+
+<section class="blk w">
+  <div class="eb">받는 방법</div>
+  <h2>구매하면 바로,<br>캡처 가이드대로 따라 하기만</h2>
+  <div class="steps">
+    <div class="st"><div class="k">1</div><div><div class="h">안내문 PDF 자동 발송</div><div class="d">구매 즉시 크몽으로 안내문이 와요.</div></div></div>
+    <div class="st"><div class="k">2</div><div><div class="h">내 구글 드라이브에 사본 만들기</div><div class="d">링크를 누르고 「사본 만들기」 한 번. PC에서 여는 걸 추천해요.</div></div></div>
+    <div class="st"><div class="k">3</div><div><div class="h">예산 · 카테고리 입력</div><div class="d">샘플을 지우고 우리 집 결제수단과 예산만 적으면 준비 끝.</div></div></div>
+    <div class="st"><div class="k">4</div><div><div class="h">웹앱 연결 (스탠다드)</div><div class="d">코드 수정 없이 버튼 몇 번, 약 5분. 화면 캡처로 하나하나 보여드려요.</div></div></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="eb">자주 묻는 질문</div>
+  <h2>구매 전에 많이 물어보세요</h2>
+  <div class="faq">
+    <div class="qa"><div class="q">아이폰, 갤럭시 다 되나요?</div><div class="a">네. 웹앱은 폰 브라우저(사파리·크롬)에서 열리는 화면이라 기종 상관없어요. 홈 화면에 추가하면 앱처럼 쓸 수 있어요.</div></div>
+    <div class="qa"><div class="q">앱을 설치해야 하나요?</div><div class="a">아니요. 앱스토어 설치 없이 주소만 열면 돼요. 광고도 월 구독료도 없어요.</div></div>
+    <div class="qa"><div class="q">내 가계부 데이터는 안전한가요?</div><div class="a">데이터는 구매자 본인 구글 드라이브의 시트에만 저장돼요. 판매자를 포함해 다른 사람은 볼 수 없어요. 웹앱 주소는 열쇠 역할이라 부부끼리만 공유해 주세요.</div></div>
+    <div class="qa"><div class="q">혼자 써도 되나요?</div><div class="a">네. 혼자 PC로 꼼꼼히 관리하시면 베이직, 폰으로 빠르게 입력하고 싶으시면 혼자라도 스탠다드를 추천해요.</div></div>
+  </div>
+  <ul class="notes">
+    <li>구글 계정이 필요해요(무료 계정 가능). 엑셀 전용 파일은 아니에요.</li>
+    <li>베이직에서 스탠다드로 바꾸려면 차액만 결제하시면 돼요. 쌓인 내역 이전은 포함되지 않아요.</li>
+    <li>연말정산 미리보기는 참고용 계산이에요. 실제 공제액은 국세청 간소화 자료로 확인해 주세요.</li>
+    <li>환불은 크몽 환불 규정을 따라요. 궁금한 점은 구매 전 메시지로 먼저 물어봐 주세요.</li>
+  </ul>
+</section>
+
+<section class="blk dk end">
+  <div class="eb">정하고, 쓰고, 체크하기</div>
+  <h2>올해는 목표한 만큼<br><em>모아 보세요</em></h2>
+  <div class="chk"><span>설치 없이 사용</span><span>구글시트 연동</span><span>PC · 모바일</span></div>
+</section>
+
+</div></body></html>
