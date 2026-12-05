@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>홈 화면 바로가기</title>
+<style>
+@font-face{font-family:"Pretendard Variable";src:url(../../assets/PretendardVariable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#f5f6f1;--surface:#fff;--surface-2:#edf0e8;--line:#dde1d6;--ink:#1a201b;--ink-2:#4d564a;--ink-3:#838c7c;--accent:#1c7a4c;--accent-soft:#e3f1e7;--warn:#b98a20;--warn-soft:#fbf3df;--navy:#002252;
+--font:"Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10130f;--surface:#181c16;--surface-2:#202519;--line:#2c3226;--ink:#edf0e7;--ink-2:#b0b9a6;--ink-3:#7c8672;--accent:#5cc98c;--accent-soft:#17281d;--warn:#e4b658;--warn-soft:#2a2414}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10130f;--surface:#181c16;--surface-2:#202519;--line:#2c3226;--ink:#edf0e7;--ink-2:#b0b9a6;--ink-3:#7c8672;--accent:#5cc98c;--accent-soft:#17281d;--warn:#e4b658;--warn-soft:#2a2414}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7;letter-spacing:-.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.hero{padding:44px 0 20px}
+.kicker{font-size:13px;font-weight:800;color:var(--accent)}
+h1{font-size:clamp(26px,6vw,34px);line-height:1.3;margin:8px 0 0;letter-spacing:-.035em}
+.lead{color:var(--ink-2);margin-top:12px;font-size:16px}
+.result{display:flex;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:20px}
+.result img{width:56px;height:56px;border-radius:13px;flex:none}
+.result b{display:block;font-size:15px}.result span{font-size:14px;color:var(--ink-2)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tabs button{font:inherit;font-size:13.5px;font-weight:800;padding:10px 4px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer;line-height:1.3}
+.tabs button small{display:block;font-size:11px;font-weight:600;color:var(--ink-3)}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs button[aria-selected="true"] small{color:#c7d3e6}
+.panel{padding:8px 0 8px}
+.panel h2{font-size:22px;margin:10px 0 4px;letter-spacing:-.03em}
+.panel .for{font-size:14px;color:var(--ink-3)}
+.steps{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.step{display:grid;grid-template-columns:32px 1fr auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
+.step p{margin:0;font-size:15.5px}
+.step p b{color:var(--ink)}
+.step p small{display:block;color:var(--ink-3);font-size:13px;margin-top:2px}
+.ui{display:flex;align-items:center;justify-content:center;min-width:54px;height:44px;padding:0 12px;border-radius:12px;background:var(--surface-2);border:1px dashed var(--line);font-size:13px;font-weight:800;color:var(--ink);white-space:nowrap}
+.ui svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ui.btn{background:var(--navy);color:#fff;border:0}
+.callout{display:flex;gap:10px;border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.65;margin-top:14px;border:1px solid}
+.callout.note{background:var(--accent-soft);border-color:var(--accent)}
+.callout.warn{background:var(--warn-soft);border-color:var(--warn)}
+.common{margin:28px 0 56px}
+.common h2{font-size:20px;margin:0 0 6px}
+.foot{font-size:13px;color:var(--ink-3);margin-top:14px}
+@media (max-width:420px){.step{grid-template-columns:30px 1fr}.step .ui{grid-column:2;justify-self:start}}
+</style></head><body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">웹앱 사용 가이드 · 부록</div>
+    <h1>홈 화면에 바로가기 만들기</h1>
+    <p class="lead">한 번만 해두면 매번 주소를 찾을 필요 없이, 앱처럼 아이콘을 눌러 바로 입력할 수 있어요. 같이 쓰는 사람이 있다면 각자 폰에서 한 번씩 해 주세요.</p>
+    <div class="result"><img src="../../app/icon-192.png" alt="가계부 앱 아이콘"><div><b>이렇게 아이콘이 생겨요</b><span>이름은 「가계부」로 표시돼요. 바꾸고 싶으면 추가할 때 이름을 고치면 돼요.</span></div></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="브라우저 선택">
+    <button role="tab" aria-selected="true" aria-controls="samsung" id="t-samsung">삼성 인터넷<small>갤럭시</small></button>
+    <button role="tab" aria-selected="false" aria-controls="chrome" id="t-chrome">크롬<small>안드로이드</small></button>
+    <button role="tab" aria-selected="false" aria-controls="safari" id="t-safari">사파리<small>아이폰</small></button>
+    <button role="tab" aria-selected="false" aria-controls="ichrome" id="t-ichrome">크롬<small>아이폰</small></button>
+  </nav>
+
+  <section class="panel" role="tabpanel" id="samsung" aria-labelledby="t-samsung">
+    <h2>삼성 인터넷</h2><div class="for">갤럭시 기본 브라우저</div>
+    <ol class="steps">
+      <li class="step"><span class="n">1</span><p>삼성 인터넷으로 <b>웹앱 주소</b>를 엽니다.<small>안내문 PDF의 웹앱 링크를 누르거나 주소를 붙여넣어요.</small></p><span class="ui">🌐 주소</span></li>
+      <li class="step"><span class="n">2</span><p>화면 맨 아래 오른쪽의 <b>메뉴(≡)</b> 버튼을 누릅니다.</p><span class="ui"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></li>
+      <li class="step"><span class="n">3</span><p><b>현재 페이지 추가</b>(＋)를 누릅니다.<small>메뉴 첫 화면에 없으면 옆으로 넘겨서 찾아요.</small></p><span class="ui">＋ 페이지 추가</span></li>
+      <li class="step"><span class="n">4</span><p>추가할 곳으로 <b>홈 화면</b>을 고르고 <b>추가</b>를 누릅니다.</p><span class="ui btn">홈 화면</span></li>
+    </ol>
+  </section>
+
+  <section class="panel" role="tabpanel" id="chrome" aria-labelledby="t-chrome" hidden>
+    <h2>크롬 (안드로이드)</h2><div class="for">갤럭시 · 기타 안드로이드 폰</div>
+    <ol class="steps">
+      <li class="step"><span class="n">1</span><p>크롬으로 <b>웹앱 주소</b>를 엽니다.</p><span class="ui">🌐 주소</span></li>
+      <li class="step"><span class="n">2</span><p>오른쪽 위 <b>점 세 개(⋮)</b>를 누릅니다.</p><span class="ui"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></span></li>
+      <li class="step"><span class="n">3</span><p><b>홈 화면에 추가</b>를 누릅니다.<small>「앱 설치」로 보이면 그걸 눌러도 같아요.</small></p><span class="ui">홈 화면에 추가</span></li>
+      <li class="step"><span class="n">4</span><p>창이 뜨면 <b>설치</b> 또는 <b>추가</b>를 누릅니다.<small>「바로가기 만들기」를 고르라고 하면 그걸로 해도 돼요.</small></p><span class="ui btn">설치</span></li>
+    </ol>
+  </section>
+
+  <section class="panel" role="tabpanel" id="safari" aria-labelledby="t-safari" hidden>
+    <h2>사파리 (아이폰)</h2><div class="for">아이폰 기본 브라우저</div>
+    <ol class="steps">
+      <li class="step"><span class="n">1</span><p>사파리로 <b>웹앱 주소</b>를 엽니다.</p><span class="ui">🌐 주소</span></li>
+      <li class="step"><span class="n">2</span><p>아래쪽의 <b>공유 버튼</b>(네모에 위 화살표)을 누릅니다.<small>안 보이면 아래 「···」를 먼저 누른 뒤 「공유」를 눌러요.</small></p><span class="ui"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></span></li>
+      <li class="step"><span class="n">3</span><p>목록을 위로 올려 <b>홈 화면에 추가</b>를 누릅니다.</p><span class="ui">홈 화면에 추가 ⊞</span></li>
+      <li class="step"><span class="n">4</span><p>이름이 「가계부」인지 확인하고 오른쪽 위 <b>추가</b>를 누릅니다.</p><span class="ui btn">추가</span></li>
+    </ol>
+    <div class="callout warn"><span>⚠</span><span><b>아이폰은 처음 한 번 설정을 다시 해요.</b> 홈 화면 아이콘으로 처음 열면 사파리에 저장한 정보가 넘어오지 않아서 ⚙ 설정 화면이 떠요. 웹앱 URL과 구글시트 URL을 한 번만 다시 붙여넣으면, 그다음부터는 바로 열려요.</span></div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="ichrome" aria-labelledby="t-ichrome" hidden>
+    <h2>크롬 (아이폰)</h2><div class="for">아이폰에서 크롬을 쓰는 경우</div>
+    <ol class="steps">
+      <li class="step"><span class="n">1</span><p>크롬으로 <b>웹앱 주소</b>를 엽니다.</p><span class="ui">🌐 주소</span></li>
+      <li class="step"><span class="n">2</span><p>주소창 오른쪽의 <b>공유 버튼</b>을 누릅니다.</p><span class="ui"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></span></li>
+      <li class="step"><span class="n">3</span><p><b>홈 화면에 추가</b>를 누르고, 오른쪽 위 <b>추가</b>를 누릅니다.<small>목록에 없으면 아이폰 iOS를 최신으로 업데이트하거나 사파리로 해 주세요.</small></p><span class="ui btn">추가</span></li>
+    </ol>
+    <div class="callout warn"><span>⚠</span><span>사파리와 마찬가지로, 아이콘으로 처음 열 때 ⚙ 설정에 URL 두 개를 한 번 더 붙여넣어 주세요.</span></div>
+  </section>
+
+  <section class="common">
+    <h2>안 될 때 확인해 보세요</h2>
+    <div class="callout note"><span>💬</span><span><b>카카오톡에서 링크를 눌렀다면</b> 카톡 안의 브라우저로 열려서 홈 화면 추가 메뉴가 없어요. 화면 위나 아래의 「···」 메뉴에서 <b>다른 브라우저로 열기</b>를 누른 다음 위 순서대로 해 주세요.</span></div>
+    <div class="callout note"><span>📱</span><span>안드로이드(삼성 인터넷·크롬)는 보통 처음 넣은 URL이 그대로 이어져서 다시 설정할 필요가 없어요. 혹시 ⚙ 설정 화면이 뜨면 URL 두 개만 다시 붙여넣어 주세요.</span></div>
+    <div class="callout note"><span>🗑</span><span>아이콘을 지워도 가계부 데이터는 그대로예요. 데이터는 구글시트에 있으니 언제든 다시 추가하면 돼요.</span></div>
+    <p class="foot">메뉴 이름과 위치는 브라우저 버전에 따라 조금 다를 수 있어요. ← <a href="../app/" style="color:var(--accent)">웹앱 사용 가이드로 돌아가기</a></p>
+  </section>
+</div>
+<script>
+(function(){
+  const tabs=[...document.querySelectorAll('[role=tab]')];
+  function sel(id){tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});}
+  tabs.forEach(t=>t.addEventListener('click',()=>sel(t.getAttribute('aria-controls'))));
+  const ua=navigator.userAgent;
+  if(/SamsungBrowser/i.test(ua)) sel('samsung');
+  else if(/CriOS/i.test(ua)) sel('ichrome');
+  else if(/iPhone|iPad|iPod/i.test(ua)) sel('safari');
+  else if(/Android/i.test(ua)) sel('chrome');
+})();
+</script>
+</body></html>
