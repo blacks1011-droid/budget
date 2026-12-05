@@ -124,6 +124,7 @@
   <div class="wrap">
     <a class="brand" href="#top">가계부 <span>웹앱 가이드</span></a>
     <nav class="nav" aria-label="섹션 바로가기">
+      <a href="#sheet">시트 열기</a>
       <a href="#input">입력</a>
       <a href="#strip">예산 진행률</a>
       <a href="#log">내역</a>
@@ -152,6 +153,34 @@
 </section>
 
 <div class="wrap">
+
+  <div class="section" id="sheet">
+    <div>
+      <span class="label">구글시트 바로 열기</span>
+      <h2 style="margin-top:14px;">맨 위 「📊 구글시트 열기」 한 번이면 시트로</h2>
+      <p class="lead" style="margin-top:10px;">
+        웹앱 화면 맨 위 남색 띠(제목 「실시간 공용 가계부」 아래)에 있는 <b>📊 구글시트 열기</b> 버튼을 누르면, 우리 집 가계부 구글시트가 새 창으로 열립니다.
+        예산을 고치거나 카테고리를 추가하거나, 연말정산·워터폴 차트처럼 깊게 볼 때 쓰세요.
+      </p>
+    </div>
+    <figure class="shot mobile-frame">
+        <div class="shot-bar"><span class="device">모바일</span><span class="cap">빨간 테두리가 「구글시트 열기」 버튼</span><a class="zoom" href="shots/g_header.jpg" target="_blank" rel="noopener">크게 보기</a></div>
+        <a href="shots/g_header.jpg" target="_blank" rel="noopener"><img src="shots/g_header.jpg" alt="웹앱 맨 위 헤더, 구글시트 열기 버튼이 빨간 테두리로 강조됨" loading="lazy"></a>
+      </figure>
+    <div class="setting-row">
+      <div class="num">1</div>
+      <div class="body"><p>웹앱 맨 위 왼쪽, 제목 바로 아래의 <b>📊 구글시트 열기</b>를 누릅니다. (옆의 ⚙ 설정 버튼과 헷갈리지 마세요.)</p></div>
+    </div>
+    <div class="setting-row">
+      <div class="num">2</div>
+      <div class="body"><p>새 탭(폰에서는 구글 스프레드시트 앱 또는 새 브라우저 창)으로 시트가 열립니다. 다 보고 나면 원래 탭으로 돌아오면 웹앱이 그대로 있어요.</p></div>
+    </div>
+    <div class="setting-row">
+      <div class="num">3</div>
+      <div class="body"><p>버튼이 열리는 주소는 처음에 <b>⚙ 설정</b>에 넣은 <b>구글시트 URL</b>입니다. 다른 시트가 열리거나 아무것도 안 열리면 ⚙ 설정에서 구글시트 URL을 다시 붙여넣어 주세요.</p></div>
+    </div>
+    <div class="callout note"><span class="mark">💡</span><span>폰에서 시트가 「보기 전용」처럼 열리면 구글 스프레드시트 앱을 설치하거나, 구매자 본인 구글 계정으로 로그인돼 있는지 확인해 주세요. 사본을 만든 그 계정이어야 편집할 수 있어요.</span></div>
+  </div>
 
   <div class="section" id="input">
     <div>
@@ -231,7 +260,7 @@
       <h2 style="margin-top:14px;">이번 달, 지난달보다 잘 쓰고 있나</h2>
       <p class="lead" style="margin-top:10px;">
         기준 기간(이번달/지난달/최근 3개월/올해/전체 또는 직접 지정)과 비교 기간을 고르고 <b>조회</b>를 누르면
-        지출·수입·순액 카드와 카테고리별 막대그래프가 바로 뜹니다. 그래프의 카테고리를 고르면 중분류별 증감까지 내려가서 볼 수 있습니다.
+        지출·수입·순액 카드와 카테고리별 막대그래프가 바로 뜹니다. 아래 <b>카테고리(중) 상세 비교</b>에서 대분류를 고르면 그 안의 중분류별 증감까지 내려가서 볼 수 있습니다.
       </p>
     </div>
     <div class="device-row">
@@ -248,6 +277,41 @@
       <li><span class="dot"></span><span>서버를 왕복하지 않고 <b>이미 받아온 내역을 브라우저에서 직접 집계</b>하기 때문에, 기간을 바꿔 눌러봐도 응답이 빠릅니다.</span></li>
       <li><span class="dot"></span><span>탭을 처음 열 때는 "이번달" 기준으로 자동 조회되고, 이후에는 조회 버튼을 눌러야 다시 계산합니다.</span></li>
     </ul>
+    <h3 style="margin-top:8px;">카테고리(중) 상세 비교 보는 법 — 「식비 중에 뭐가 늘었지?」</h3>
+    <div class="setting-row">
+      <div class="num">1</div>
+      <div class="body"><p><b>📈 대시보드(비교)</b> 탭을 엽니다. 처음엔 기준 기간 <b>이번달</b>, 비교 기간 <b>지난달</b>로 자동 조회돼 있어요.</p></div>
+    </div>
+    <div class="setting-row">
+      <div class="num">2</div>
+      <div class="body"><p>다른 기간을 보고 싶으면 <b>기준 기간</b>(이번달·지난달·최근 3개월·올해·전체, 또는 날짜 직접 입력)과 <b>비교 기간</b>(지난달·전년동월·기간조회)을 고른 뒤 <b>🔍 조회</b>를 누릅니다. 기간을 바꾸고 조회를 안 누르면 숫자가 그대로예요.</p></div>
+    </div>
+    <div class="setting-row">
+      <div class="num">3</div>
+      <div class="body"><p>화면을 아래로 내려 <b>카테고리(중) 상세 비교</b> 상자를 찾고, 그 안의 선택칸(처음엔 첫 번째 대분류, 예: 식비)을 누릅니다.</p></div>
+    </div>
+    <figure class="shot mobile-frame">
+        <div class="shot-bar"><span class="device">모바일</span><span class="cap">선택칸을 누르면 아래에서 목록이 올라와요</span><a class="zoom" href="shots/g_cmp_select.jpg" target="_blank" rel="noopener">크게 보기</a></div>
+        <a href="shots/g_cmp_select.jpg" target="_blank" rel="noopener"><img src="shots/g_cmp_select.jpg" alt="카테고리(중) 상세 비교 선택칸을 누르자 아래에서 대분류 목록이 올라온 화면" loading="lazy"></a>
+      </figure>
+    <div class="setting-row">
+      <div class="num">4</div>
+      <div class="body"><p>아래에서 올라온 목록에서 보고 싶은 대분류(예: 식비)를 <b>한 번 누르면 바로 선택</b>되고 목록이 닫힙니다. 완료 버튼은 따로 없어요. 바깥 어두운 곳을 누르면 선택 없이 닫혀요.</p></div>
+    </div>
+    <div class="setting-row">
+      <div class="num">5</div>
+      <div class="body"><p>그 대분류 안의 중분류(외식·마트장보기·배달음식…)가 한 장씩 카드로 나옵니다. 카드마다 <b>기준기간금액</b>, <b>비교기간금액</b>, <b>증감액</b>, <b>증감률</b>이 있어요.</p></div>
+    </div>
+    <figure class="shot mobile-frame">
+        <div class="shot-bar"><span class="device">모바일</span><span class="cap">식비 안의 중분류별 증감</span><a class="zoom" href="shots/g_cmp_sub.jpg" target="_blank" rel="noopener">크게 보기</a></div>
+        <a href="shots/g_cmp_sub.jpg" target="_blank" rel="noopener"><img src="shots/g_cmp_sub.jpg" alt="식비를 고른 뒤 외식, 마트장보기, 배달음식별 기준기간 금액과 비교기간 금액, 증감액이 카드로 나온 화면" loading="lazy"></a>
+      </figure>
+    <div class="swatches">
+      <span class="swatch"><i style="background:#dc2626;"></i><b>빨강 +</b> 비교 기간보다 더 씀</span>
+      <span class="swatch"><i style="background:#2563eb;"></i><b>파랑 −</b> 비교 기간보다 덜 씀</span>
+    </div>
+    <div class="callout note"><span class="mark">💡</span><span>예: 위 화면은 이번 달 외식이 지난달보다 <b>+50,800원(+13%)</b> 늘고, 마트장보기는 <b>−74,200원</b> 줄었다는 뜻이에요. PC에서는 같은 내용이 카드 대신 한 줄짜리 표로 나옵니다.</span></div>
+
   </div>
 
   <div class="section" id="budget">
@@ -256,7 +320,7 @@
       <h2 style="margin-top:14px;">계획한 예산이 얼마나 남았나</h2>
       <p class="lead" style="margin-top:10px;">
         구글시트 <b>②예산</b>에 세워둔 계획을 기준으로, 기간별 예산·사용·잔액·사용률을 고정비/변동비로 나눠서 보여줍니다.
-        중분류를 고르면 그 안에서 어느 항목이 예산을 많이 썼는지까지 내려가서 확인할 수 있습니다. "사용률" 칸에는 숫자와 함께
+        대분류를 고르면 그 안의 중분류 중 어느 항목이 예산을 많이 썼는지까지 내려가서 확인할 수 있습니다. "사용률" 칸에는 숫자와 함께
         미니 진행 막대가 항상 같이 표시됩니다.
       </p>
     </div>
@@ -268,6 +332,41 @@
       <div class="shot-bar"><span class="device">모바일</span><span class="cap">잔액은 초록, 초과분은 강조 표시</span><a class="zoom" href="shots/mo_budget.jpg" target="_blank" rel="noopener">크게 보기</a></div>
       <a href="shots/mo_budget.jpg" target="_blank" rel="noopener"><img src="shots/mo_budget.jpg" alt="모바일 화면: 대시보드 예산 탭, 카테고리별 예산 대비 사용 표" loading="lazy"></a>
     </figure>
+    <h3 style="margin-top:8px;">카테고리(중) 예산 대비 사용 보는 법 — 「식비 예산, 어디서 다 썼지?」</h3>
+    <div class="setting-row">
+      <div class="num">1</div>
+      <div class="body"><p><b>💰 대시보드(예산)</b> 탭을 엽니다. 맨 위 노란/초록 예산 막대를 눌러도 이 탭으로 바로 옵니다.</p></div>
+    </div>
+    <div class="setting-row">
+      <div class="num">2</div>
+      <div class="body"><p>기준 기간(기본 <b>이번달</b>)을 바꾸고 싶으면 이번달·지난달·최근 3개월·올해·전체 중 하나를 누르고 <b>🔍 조회</b>를 누릅니다. 여러 달을 고르면 그 달들의 예산이 합쳐져서 비교돼요.</p></div>
+    </div>
+    <div class="setting-row">
+      <div class="num">3</div>
+      <div class="body"><p>첫 번째 표 <b>카테고리(대)별 예산 · 사용 · 잔액</b>에서 사용률이 높은(노랑·빨강) 대분류를 먼저 찾습니다.</p></div>
+    </div>
+    <div class="setting-row">
+      <div class="num">4</div>
+      <div class="body"><p>아래로 내려 <b>카테고리(중) 예산 대비 사용 · 잔액</b> 상자의 선택칸을 누르고, 목록에서 그 대분류를 한 번 누르면 바로 선택됩니다.</p></div>
+    </div>
+    <figure class="shot mobile-frame">
+        <div class="shot-bar"><span class="device">모바일</span><span class="cap">대분류를 한 번 누르면 바로 선택</span><a class="zoom" href="shots/g_bud_select.jpg" target="_blank" rel="noopener">크게 보기</a></div>
+        <a href="shots/g_bud_select.jpg" target="_blank" rel="noopener"><img src="shots/g_bud_select.jpg" alt="카테고리(중) 예산 대비 사용 선택칸을 누르자 대분류 목록이 올라온 화면" loading="lazy"></a>
+      </figure>
+    <div class="setting-row">
+      <div class="num">5</div>
+      <div class="body"><p>그 대분류 안의 중분류별로 <b>예산</b>, <b>사용</b>, <b>잔액</b>, <b>사용률</b>이 카드로 나옵니다. 잔액이 마이너스면 예산을 넘긴 거예요.</p></div>
+    </div>
+    <figure class="shot mobile-frame">
+        <div class="shot-bar"><span class="device">모바일</span><span class="cap">식비 안의 중분류별 예산·사용·잔액</span><a class="zoom" href="shots/g_bud_sub.jpg" target="_blank" rel="noopener">크게 보기</a></div>
+        <a href="shots/g_bud_sub.jpg" target="_blank" rel="noopener"><img src="shots/g_bud_sub.jpg" alt="식비를 고른 뒤 외식, 배달음식, 마트장보기별 예산과 사용, 잔액, 사용률이 카드로 나온 화면" loading="lazy"></a>
+      </figure>
+    <div class="swatches">
+      <span class="swatch"><i style="background:#22c55e;"></i>사용률 80% 미만</span>
+      <span class="swatch"><i style="background:#eab308;"></i>80~100%</span>
+      <span class="swatch"><i style="background:#dc2626;"></i>100% 이상</span>
+    </div>
+    <div class="callout note"><span class="mark">💡</span><span>예: 위 화면은 식비 중 <b>외식</b>은 예산 45만원 중 44.8만원을 써서 사실상 다 썼고(100%), <b>마트장보기</b>는 아직 14.8만원 남았다는 뜻이에요.</span></div>
     <div class="callout note"><span class="mark">💡</span><span>이 표의 "예산"은 전부 <b>②예산</b> 시트에 적어둔 월별 계획 금액에서 옵니다. 계획을 안 세운 카테고리는 예산 0원으로 나옵니다.</span></div>
   </div>
 

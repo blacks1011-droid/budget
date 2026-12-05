@@ -2215,10 +2215,11 @@
 #ps .ps-o.sel::after{content:'✓';font-weight:800}
 </style>
 <script>
-/* 모바일: 결제수단·카테고리 선택을 바텀시트로. 항목을 누르면 바로 선택되고 닫힘 (iOS '완료' 버튼 불필요) */
+/* 모바일: 결제수단·카테고리(입력/비교/예산 탭) 선택을 바텀시트로. 항목을 누르면 바로 선택되고 닫힘 (iOS '완료' 버튼 불필요) */
 (function(){
     if (!window.matchMedia('(pointer:coarse)').matches) return;
-    const ids = ['tx-payment','tx-main-cat','tx-sub-cat'];
+    const ids = ['tx-payment','tx-main-cat','tx-sub-cat','dash-main-cat-select','budget-main-cat-select'];
+    const titles = {'dash-main-cat-select':'카테고리(대) 선택','budget-main-cat-select':'카테고리(대) 선택'};
     const bd = document.createElement('div'); bd.id = 'ps-bd';
     const sh = document.createElement('div'); sh.id = 'ps';
     sh.innerHTML = '<div class="ps-t"></div><div class="ps-list"></div>';
@@ -2229,7 +2230,7 @@
     function open(sel){
         cur = sel;
         const lab = document.querySelector('label[for="'+sel.id+'"]');
-        title.textContent = lab ? lab.textContent.replace(/\s*\([A-Z]열\)\s*$/,'') : '선택';
+        title.textContent = titles[sel.id] || (lab ? lab.textContent.replace(/\s*\([A-Z]열\)\s*$/,'') : '선택');
         list.innerHTML = '';
         [...sel.options].filter(o => o.value && !o.disabled).forEach(o => {
             const b = document.createElement('button');
